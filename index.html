@@ -67,8 +67,8 @@ input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--line
 .ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.ck input{width:20px;height:20px;accent-color:#fff;flex:none}
 .wrap{display:flex;flex-wrap:wrap;gap:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pattern button{padding:8px 4px}
-#tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:20px 0 4px}#tabs button{padding:8px 0;font-size:14px}.g h2{position:absolute;clip-path:inset(50%)}.ab{display:flex;gap:18px;align-items:center}
+#pattern{display:grid;grid-template-columns:.8fr .8fr 1.2fr 1.2fr .8fr;gap:6px}#pattern button{padding:8px 0;font-size:14px}
+#tabs{display:flex;gap:4px;padding:20px 0 4px}#tabs button{flex:1 1 auto;padding:8px 4px;font-size:14px}.g h2{position:absolute;clip-path:inset(50%)}.ab{display:flex;gap:18px;align-items:flex-start}#sl{flex:1}#sl.col{grid-template-columns:1fr;gap:4px}.fc{display:grid;grid-template-columns:1fr 84px;gap:10px}
 #anc{display:grid;grid-template-columns:repeat(3,48px);gap:6px}#anc button{padding:0}#anc button::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
 #mine span{display:inline-flex}#mine button:first-child{border-radius:8px 0 0 8px}#mine button+button{border-radius:0 8px 8px 0;border-left:0;padding:8px 12px}
 .addp{display:grid;grid-template-columns:1fr auto;gap:8px}
@@ -81,29 +81,22 @@ small{font-size:14px;color:var(--soft);display:block}
 <div class="wrap" id="pre"></div><div class="wrap" id="mine"></div>
 <div class="addp"><input type="text" id="pname" maxlength="20" placeholder="지금 설정에 이름 붙이기" aria-label="프리셋 이름" autocomplete="off"><button type="button" id="padd">저장</button></div></section>
 
-<section class="g" data-t="text"><h2>문구와 로고</h2>
-<label class="ck"><input type="checkbox" id="showText">글자 넣기</label>
-<div id="tbox"><label class="lab" for="text">첫째 줄</label><input type="text" id="text" maxlength="60" autocomplete="off">
-<label class="lab" for="text2" style="margin-top:12px">둘째 줄 (선택)</label><input type="text" id="text2" maxlength="60" placeholder="예: 무단 도용 금지" autocomplete="off"></div>
+<section class="g" data-t="text"><h2>문구와 배치</h2>
+<div class="two" id="tbox"><div><label class="lab" for="text">첫째 줄</label><input type="text" id="text" maxlength="60" autocomplete="off"></div>
+<div><label class="lab" for="text2">둘째 줄 (선택)</label><input type="text" id="text2" maxlength="60" placeholder="무단 도용 금지" autocomplete="off"></div></div>
+<div class="fc"><div><label class="lab" for="font">글꼴</label><select id="font"><option value="IBM Plex Sans KR|100">아주 얇은 고딕</option><option value="IBM Plex Sans KR|300">얇은 고딕</option><option value="IBM Plex Sans KR|500">중간 고딕</option><option value="IBM Plex Sans KR|700">굵은 고딕</option><option value="Nanum Myeongjo|400">얇은 명조</option><option value="Song Myung|400">붓 느낌 명조</option><option value="Gowun Dodum|400">부드러운 돋움</option><option value="Do Hyeon|400">각진 제목체</option><option value="Black Han Sans|400">아주 굵은 제목체</option><option value="Nanum Pen Script|400">손글씨</option><option value="Dancing Script|400">영문 필기체</option></select></div><div><label class="lab" for="col">색</label><input type="color" id="col"></div></div>
+<div id="pattern"></div>
+<div class="ab"><div id="ancbox"><div class="lab">위치</div><div id="anc"></div></div><div id="sl" class="two"><div><label class="lab" for="op">진하기 <output></output></label><input type="range" id="op" min="3" max="100"></div><div><label class="lab" for="size">크기 <output></output></label><input type="range" id="size" min="8" max="100"></div><div><label class="lab" for="ang">기울기 <output></output></label><input type="range" id="ang" min="-90" max="90" step="5"></div><div id="gapbox"><label class="lab" for="gap">간격 <output></output></label><input type="range" id="gap" min="10" max="200" step="5"></div></div></div>
+<label class="ck" id="solobox"><input type="checkbox" id="solo">지금 보는 그림만 배치 따로 설정</label></section>
+
+<section class="g" data-t="deco"><h2>꾸미기와 로고</h2>
+<label class="ck sw">글자 넣기<input type="checkbox" role="switch" id="showText"></label>
 <div><label class="ck sw">글자 테두리<input type="checkbox" role="switch" id="outl"></label>
 <div id="olbox"><label class="lab" for="olw">테두리 두께 <output></output></label><input type="range" id="olw" min="1" max="20"></div></div>
+<label class="ck sw">그림자<input type="checkbox" role="switch" id="shad"></label>
+<div><label class="lab" for="ls">자간 <output></output></label><input type="range" id="ls" min="-10" max="80" step="2"></div>
 <div class="wrap"><label class="btn"><span id="logot">로고 넣기</span><input type="file" id="logofile" accept="image/*"></label><button type="button" id="nologo">로고 빼기</button></div>
 <div id="lbox" class="two"><div><label class="lab" for="lscale">로고 비율 <output></output></label><input type="range" id="lscale" min="10" max="150" step="5"></div><div><label class="lab" for="lpos">로고 자리</label><select id="lpos"><option value="top">글자 위</option><option value="left">글자 왼쪽</option></select></div></div></section>
-
-<section class="g" data-t="place"><h2>배치</h2>
-<label class="ck" id="solobox"><input type="checkbox" id="solo">지금 보는 그림만 따로 설정</label>
-<div id="pattern"></div>
-<div id="ancbox" class="ab"><div id="anc"></div><small><b>위치</b><br>미리보기에서 끌어서 옮겨도 돼요.</small></div>
-<div class="two"><div><label class="lab" for="op">진하기 <output></output></label><input type="range" id="op" min="3" max="100"></div>
-<div><label class="lab" for="size">크기 <output></output></label><input type="range" id="size" min="8" max="100"></div>
-<div><label class="lab" for="ang">기울기 <output></output></label><input type="range" id="ang" min="-90" max="90" step="5"></div>
-<div id="gapbox"><label class="lab" for="gap">간격 <output></output></label><input type="range" id="gap" min="10" max="200" step="5"></div></div></section>
-
-<section class="g" data-t="deco"><h2>꾸미기</h2>
-<div><label class="lab" for="font">글꼴</label><select id="font"><option value="IBM Plex Sans KR|100">아주 얇은 고딕</option><option value="IBM Plex Sans KR|300">얇은 고딕</option><option value="IBM Plex Sans KR|500">중간 고딕</option><option value="IBM Plex Sans KR|700">굵은 고딕</option><option value="Nanum Myeongjo|400">얇은 명조</option><option value="Song Myung|400">붓 느낌 명조</option><option value="Gowun Dodum|400">부드러운 돋움</option><option value="Do Hyeon|400">각진 제목체</option><option value="Black Han Sans|400">아주 굵은 제목체</option><option value="Nanum Pen Script|400">손글씨</option><option value="Dancing Script|400">영문 필기체</option></select></div>
-<div><label class="lab" for="ls">자간 <output></output></label><input type="range" id="ls" min="-10" max="80" step="2"></div>
-<div class="two"><div><label class="lab" for="col">색</label><input type="color" id="col"></div>
-<div><label class="lab" for="shad">그림자</label><label class="ck"><input type="checkbox" id="shad">넣기</label></div></div></section>
 
 <section class="g" data-t="save"><h2>저장</h2>
 <label class="ck sw">원본 화질 그대로 저장<input type="checkbox" role="switch" id="raw"></label>
@@ -113,7 +106,7 @@ small{font-size:14px;color:var(--soft);display:block}
 <div id="qbox"><label class="lab" for="q">화질 <output></output></label><input type="range" id="q" min="40" max="100"></div>
 <div><label class="lab" for="fname">파일 이름</label><input type="text" id="fname" maxlength="80" autocomplete="off"><small id="fex"></small></div>
 <button type="button" id="reset">설정 처음으로</button></section>
-<section class="g how" data-t="help"><h2>사용법</h2><p><b>그림을 넣어요</b><br>끌어다 놓기, 붙여넣기, 그림 넣기 모두 돼요. PNG, JPG, WebP를 여러 장 한꺼번에 넣을 수 있어요.</p><p><b>워터마크를 맞춰요</b><br>빠른 설정을 고르고 문구를 바꾸세요. 맞춘 설정은 이 브라우저에 남아서 다음에도 그대로예요.</p><p><b>한꺼번에 저장해요</b><br>한 장이면 그림 파일로, 여러 장이면 ZIP 하나로 받아요. 원본 파일은 바뀌지 않아요.</p><p><b>그림은 올라가지 않아요</b><br>모든 작업이 이 브라우저 안에서만 이뤄져요. 그림은 어떤 서버로도 보내지 않아요.</p><small>만든 사람 @ry0_ng</small></section>
+<section class="g how" data-t="help"><h2>사용법</h2><p><b>그림을 넣어요</b><br>끌어다 놓기, 붙여넣기, 그림 넣기 모두 돼요. PNG, JPG, WebP를 여러 장 한꺼번에 넣을 수 있어요.</p><p><b>워터마크를 맞춰요</b><br>문구를 쓰고 배치를 고르세요. 미리보기에서 끌면 자리가 옮겨져요. 맞춘 설정은 이 브라우저에 남아서 다음에도 그대로예요.</p><p><b>한꺼번에 저장해요</b><br>한 장이면 그림 파일로, 여러 장이면 ZIP 하나로 받아요. 원본 파일은 바뀌지 않아요.</p><p><b>그림은 올라가지 않아요</b><br>모든 작업이 이 브라우저 안에서만 이뤄져요. 그림은 어떤 서버로도 보내지 않아요.</p><small>만든 사람 @ry0_ng</small></section>
 </div><div class="end"><p id="msg" role="status"></p><button type="button" class="hot" id="save">그림을 먼저 넣어 주세요</button><button type="button" id="one">지금 보는 그림만 저장</button></div>
 </form></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -235,7 +228,7 @@ function sync(){
   NUM.forEach(i=>document.querySelector(`label[for=${i}] output`).textContent=e[i]+(i==='ang'?'°':'%'));
   for(const b of $('pattern').children)b.setAttribute('aria-pressed',b.dataset.v===e.pattern);
   for(const b of $('anc').children)b.setAttribute('aria-pressed',b.dataset.v===e.anc);
-  $('ancbox').hidden=e.pattern!=='one';$('gapbox').hidden=e.pattern==='one';$('tbox').hidden=!e.showText;
+  $('ancbox').hidden=e.pattern!=='one';$('sl').classList.toggle('col',e.pattern==='one');$('gapbox').hidden=e.pattern==='one';$('tbox').hidden=!e.showText;
   $('olbox').hidden=!e.outl;$('nologo').hidden=!S.logo;$('lbox').hidden=!S.logo||!e.showText;$('logot').textContent=S.logo?'로고 바꾸기':'로고 넣기';
   $('outbox').hidden=S.raw;$('rawn').hidden=!S.raw;$('qbox').hidden=S.raw||S.fmt==='png';$('solobox').hidden=items.length<2;$('solo').checked=!!cur?.o;
   $('fex').textContent='{이름}은 원래 파일 이름, {번호}는 순서예요. 예: '+nameOf(cur||{file:{name:'그림.png'}},0);
@@ -327,7 +320,7 @@ const over=v=>document.body.classList.toggle('over',v);
 addEventListener('dragover',e=>{e.preventDefault();over(true)});addEventListener('dragleave',e=>{if(!e.relatedTarget)over(false)});
 addEventListener('drop',e=>{e.preventDefault();over(false);add([...e.dataTransfer.files])});
 addEventListener('paste',e=>{const l=[...e.clipboardData.files];if(l.length){e.preventDefault();add(l)}});
-const TAB=[['text','문구'],['place','배치'],['deco','꾸미기'],['pre','프리셋'],['save','저장'],['help','사용법']];
+const TAB=[['text','문구·배치'],['deco','꾸미기·로고'],['pre','프리셋'],['save','저장'],['help','사용법']];
 function tab(t){document.querySelectorAll('[data-t]').forEach(x=>x.hidden=x.dataset.t!==t);for(const b of $('tabs').children){const on=b.dataset.v===t;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)}}
 $('tabs').innerHTML=TAB.map(([v,n])=>`<button type="button" role="tab" data-v="${v}">${n}</button>`).join('');
 $('tabs').onclick=e=>{const v=e.target.dataset.v;if(v)tab(v)};tab('text');
