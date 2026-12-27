@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동 워터마크</title>
+<meta name="claude:search" content="그림을 끌어다 놓으면 글자와 로고 워터마크를 반투명으로 자동으로 입혀 주는 검은 화면의 도구. 반복, 반대 반복, 교차 반복, 격자 패턴과 위치 끌기, 프리셋, 그림별 설정, 되돌리기를 쓰고 여러 장을 PNG, JPG, WebP로 한꺼번에 저장한다. 이미지 워터마크 일괄 처리기, batch image watermark tool.">
+<meta name="description" content="그림을 넣으면 워터마크를 자동으로 입혀 주는 무료 도구. 그림은 서버로 올라가지 않아요.">
+<meta property="og:title" content="자동 워터마크"><meta property="og:description" content="그림을 넣으면 워터마크를 자동으로 입혀 드려요. 그림은 서버로 올라가지 않아요.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M5 10l5 13 6-11 6 11 5-13' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;300;400;500;600;700&family=Nanum+Myeongjo&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Gowun+Dodum&family=Do+Hyeon&family=Song+Myung&family=Dancing+Script&display=swap">
+<style>
+:root{color-scheme:dark;--line:#333;--field:#121212;--soft:#a8a8a8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#000;color:#f2f2f2;font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;zoom:var(--z,1);height:calc(100vh / var(--z,1));height:calc(100dvh / var(--z,1));overflow:hidden;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-weight:500;position:relative}
+button:hover,.btn:hover{border-color:#777}
+button:disabled{opacity:.4;cursor:not-allowed}
+.hot,button[aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
+.hot{font-weight:700}
+:focus-visible,.btn:focus-within{outline:3px solid #8ab4ff;outline-offset:2px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><script>{const z=()=>document.documentElement.style.setProperty("--z",Math.min(1,innerWidth/1200,innerHeight/740));z();addEventListener("resize",z)}</script></head><body>
+<style>
+main{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 380px;height:100%}
+.stage{min-height:0;padding:20px 36px;display:flex;flex-direction:column;gap:14px}
+.over .stage{box-shadow:inset 0 0 0 4px #fff}
+.top,.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top{justify-content:space-between}
+h1{margin:0;font-size:32px;line-height:1.1}
+.pic{flex:1;min-height:0;display:grid;place-items:center;background:#000;overflow:hidden}
+#view{display:block;outline-offset:-3px;cursor:grab}
+#drop{width:100%;height:100%;border:2px dashed #555;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;text-align:center;color:#fff}#drop b{font-size:22px}#drop span{color:var(--soft)}#drop:hover,.over #drop{border-color:#fff;background:#0d0d0d}
+#view:active{cursor:grabbing}
+#cap{margin:0;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.bar{justify-content:center}
+#list{display:flex;gap:10px;overflow-x:auto;padding:4px;flex:none}
+#list:empty{display:none}
+#list div{position:relative;flex:none}
+#list .t{padding:0;width:76px;height:76px;overflow:hidden;background:#000;border:2px solid var(--line)}
+#list .t[aria-pressed=true]{border-color:#fff}
+#list canvas{width:100%;height:100%;object-fit:cover}
+#list .x{position:absolute;top:0;right:0;width:32px;min-height:32px;padding:0;background:#000;border-radius:0 8px 0 8px}
+#list i{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:13px;background:#fff;color:#000;padding:0 5px;border-radius:4px;pointer-events:none}
+</style>
+<main><section class="stage">
+<div class="top"><h1>자동 워터마크</h1><label class="btn hot">그림 넣기<input type="file" id="pick" accept="image/*" multiple></label></div>
+<div class="pic"><label id="drop" for="pick"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M24 31V17m-7 7 7-7 7 7"/></svg><b>여기를 클릭하거나 그림을 끌어다 놓으세요</b><span>PNG, JPG, WebP · 여러 장 가능 · 붙여넣기도 돼요</span></label><canvas hidden id="view" tabindex="0" role="img" aria-label="워터마크 미리보기. 끌거나 화살표 키로 워터마크를 옮길 수 있어요."></canvas></div>
+<div class="bar"><p id="cap"></p></div>
+<div class="bar"><button type="button" id="undo">되돌리기</button><button type="button" id="redo">다시 하기</button><button type="button" id="cmp" aria-pressed="false">원본 보기</button></div>
+<div id="list"></div>
+</section>
+<style>
+form{padding:0 20px;border-left:1px solid var(--line);overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.cols{flex:1;min-height:0}
+label.ck.sw input{appearance:none;width:46px;height:26px;border-radius:13px;background:#3a3a3a;position:relative;margin:0;cursor:pointer}label.ck.sw input::before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}label.ck.sw input:checked{background:#fff}label.ck.sw input:checked::before{left:23px;background:#000}.sw{justify-content:space-between;font-weight:500}
+.how p{margin:0;font-size:15px;color:#cfcfcf}.how b{color:#fff}
+section.g{grid-template-columns:minmax(0,1fr);padding:12px 0;display:grid;gap:12px}
+h2{margin:0;font-size:19px;line-height:1.2}
+.lab{font-weight:500;margin-bottom:6px;display:flex;justify-content:space-between}
+output{color:var(--soft);font-weight:400}
+input[type=text],select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-size:16px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:#fff}
+input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.ck input{width:20px;height:20px;accent-color:#fff;flex:none}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pattern button{padding:8px 4px}
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:20px 0 4px}#tabs button{padding:8px 0;font-size:14px}.g h2{position:absolute;clip-path:inset(50%)}.ab{display:flex;gap:18px;align-items:center}
+#anc{display:grid;grid-template-columns:repeat(3,48px);gap:6px}#anc button{padding:0}#anc button::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+#mine span{display:inline-flex}#mine button:first-child{border-radius:8px 0 0 8px}#mine button+button{border-radius:0 8px 8px 0;border-left:0;padding:8px 12px}
+.addp{display:grid;grid-template-columns:1fr auto;gap:8px}
+small{font-size:14px;color:var(--soft);display:block}
+.end{position:sticky;bottom:0;background:#000;padding:14px 0;display:grid;gap:8px;z-index:1}
+#msg{margin:0;font-size:15px}#msg:empty{display:none}
+</style>
+<form id="f"><div id="tabs" role="tablist" aria-label="설정"></div><div class="cols">
+<section class="g" data-t="pre"><h2>빠른 설정</h2>
+<div class="wrap" id="pre"></div><div class="wrap" id="mine"></div>
+<div class="addp"><input type="text" id="pname" maxlength="20" placeholder="지금 설정에 이름 붙이기" aria-label="프리셋 이름" autocomplete="off"><button type="button" id="padd">저장</button></div></section>
+
+<section class="g" data-t="text"><h2>문구와 로고</h2>
+<label class="ck"><input type="checkbox" id="showText">글자 넣기</label>
+<div id="tbox"><label class="lab" for="text">첫째 줄</label><input type="text" id="text" maxlength="60" autocomplete="off">
+<label class="lab" for="text2" style="margin-top:12px">둘째 줄 (선택)</label><input type="text" id="text2" maxlength="60" placeholder="예: 무단 도용 금지" autocomplete="off"></div>
+<div><label class="ck sw">글자 테두리<input type="checkbox" role="switch" id="outl"></label>
+<div id="olbox"><label class="lab" for="olw">테두리 두께 <output></output></label><input type="range" id="olw" min="1" max="20"></div></div>
+<div class="wrap"><label class="btn"><span id="logot">로고 넣기</span><input type="file" id="logofile" accept="image/*"></label><button type="button" id="nologo">로고 빼기</button></div>
+<div id="lbox" class="two"><div><label class="lab" for="lscale">로고 비율 <output></output></label><input type="range" id="lscale" min="10" max="150" step="5"></div><div><label class="lab" for="lpos">로고 자리</label><select id="lpos"><option value="top">글자 위</option><option value="left">글자 왼쪽</option></select></div></div></section>
+
+<section class="g" data-t="place"><h2>배치</h2>
+<label class="ck" id="solobox"><input type="checkbox" id="solo">지금 보는 그림만 따로 설정</label>
+<div id="pattern"></div>
+<div id="ancbox" class="ab"><div id="anc"></div><small><b>위치</b><br>미리보기에서 끌어서 옮겨도 돼요.</small></div>
+<div class="two"><div><label class="lab" for="op">진하기 <output></output></label><input type="range" id="op" min="3" max="100"></div>
+<div><label class="lab" for="size">크기 <output></output></label><input type="range" id="size" min="8" max="100"></div>
+<div><label class="lab" for="ang">기울기 <output></output></label><input type="range" id="ang" min="-90" max="90" step="5"></div>
+<div id="gapbox"><label class="lab" for="gap">간격 <output></output></label><input type="range" id="gap" min="10" max="200" step="5"></div></div></section>
+
+<section class="g" data-t="deco"><h2>꾸미기</h2>
+<div><label class="lab" for="font">글꼴</label><select id="font"><option value="IBM Plex Sans KR|100">아주 얇은 고딕</option><option value="IBM Plex Sans KR|300">얇은 고딕</option><option value="IBM Plex Sans KR|500">중간 고딕</option><option value="IBM Plex Sans KR|700">굵은 고딕</option><option value="Nanum Myeongjo|400">얇은 명조</option><option value="Song Myung|400">붓 느낌 명조</option><option value="Gowun Dodum|400">부드러운 돋움</option><option value="Do Hyeon|400">각진 제목체</option><option value="Black Han Sans|400">아주 굵은 제목체</option><option value="Nanum Pen Script|400">손글씨</option><option value="Dancing Script|400">영문 필기체</option></select></div>
+<div><label class="lab" for="ls">자간 <output></output></label><input type="range" id="ls" min="-10" max="80" step="2"></div>
+<div class="two"><div><label class="lab" for="col">색</label><input type="color" id="col"></div>
+<div><label class="lab" for="shad">그림자</label><label class="ck"><input type="checkbox" id="shad">넣기</label></div></div></section>
+
+<section class="g" data-t="save"><h2>저장</h2>
+<label class="ck sw">원본 화질 그대로 저장<input type="checkbox" role="switch" id="raw"></label>
+<small id="rawn">원본 크기 그대로, 압축 손실이 없는 PNG로 저장해요. 원본이 JPG면 용량이 커질 수 있어요.</small>
+<div class="two" id="outbox"><div><label class="lab" for="fmt">형식</label><select id="fmt"><option value="png">PNG</option><option value="jpeg">JPG</option><option value="webp">WebP</option></select></div>
+<div><label class="lab" for="max">긴 변 크기</label><select id="max"><option value="0">원본 크기</option><option value="3000">3000px</option><option value="2000">2000px</option><option value="1500">1500px</option><option value="1000">1000px</option></select></div></div>
+<div id="qbox"><label class="lab" for="q">화질 <output></output></label><input type="range" id="q" min="40" max="100"></div>
+<div><label class="lab" for="fname">파일 이름</label><input type="text" id="fname" maxlength="80" autocomplete="off"><small id="fex"></small></div>
+<button type="button" id="reset">설정 처음으로</button></section>
+<section class="g how" data-t="help"><h2>사용법</h2><p><b>그림을 넣어요</b><br>끌어다 놓기, 붙여넣기, 그림 넣기 모두 돼요. PNG, JPG, WebP를 여러 장 한꺼번에 넣을 수 있어요.</p><p><b>워터마크를 맞춰요</b><br>빠른 설정을 고르고 문구를 바꾸세요. 맞춘 설정은 이 브라우저에 남아서 다음에도 그대로예요.</p><p><b>한꺼번에 저장해요</b><br>한 장이면 그림 파일로, 여러 장이면 ZIP 하나로 받아요. 원본 파일은 바뀌지 않아요.</p><p><b>그림은 올라가지 않아요</b><br>모든 작업이 이 브라우저 안에서만 이뤄져요. 그림은 어떤 서버로도 보내지 않아요.</p><small>만든 사람 @ry0_ng</small></section>
+</div><div class="end"><p id="msg" role="status"></p><button type="button" class="hot" id="save">그림을 먼저 넣어 주세요</button><button type="button" id="one">지금 보는 그림만 저장</button></div>
+</form></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='wm-v2',PKEY='wm-presets',view=$('view');
+const LOOK=['pattern','anc','x','y','op','size','ang','gap'];
+const DEF={text:'@내계정',text2:'',showText:true,logo:'',lscale:60,lpos:'top',pattern:'tile',anc:'mc',x:.5,y:.5,op:30,size:30,ang:-30,gap:60,font:'IBM Plex Sans KR|500',ls:0,col:'#ffffff',outl:true,olw:6,shad:false,raw:true,fmt:'png',q:92,max:'0',fname:'{이름}_워터마크'};
+const PRE=[['러프 확인용',{pattern:'grid',op:35,size:26,ang:-30,gap:50,raw:false,fmt:'jpeg',q:85,max:'1000'}],['SNS용',{pattern:'one',anc:'mc',op:30,size:55,ang:-20,raw:false,fmt:'jpeg',q:92,max:'2000'}],['서명용',{pattern:'one',anc:'br',op:75,size:18,ang:0,raw:true,font:'IBM Plex Sans KR|300'}]];
+const PAT=[['one','한 개'],['tile','반복'],['rev','반대 반복'],['cross','교차 반복'],['grid','격자']];
+const ANC=[['tl','왼쪽 위'],['tc','위 가운데'],['tr','오른쪽 위'],['ml','왼쪽 가운데'],['mc','한가운데'],['mr','오른쪽 가운데'],['bl','왼쪽 아래'],['bc','아래 가운데'],['br','오른쪽 아래']];
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const old=read('wm-v1',null);
+const sv=read(KEY,null);if(sv&&sv.raw===undefined)sv.raw=sv.fmt==='png'&&sv.max==='0';
+let S={...DEF,...(sv||(old?{text:old.text??DEF.text,op:old.op??30,gap:old.gap??60,logo:old.logo||'',showText:!old.logo,col:old.col==='k'?'#000000':'#ffffff',pattern:!old.mode||old.mode==='tile'?'tile':'one',anc:old.mode==='corner'?old.pos||'br':'mc',ang:old.ang??-30,size:old.size??30,font:!old.font?DEF.font:old.font.includes('|')?old.font:old.font+(/Plex/.test(old.font)?'|700':'|400')}:{}))};
+if(!PAT.some(p=>p[0]===S.pattern))S.pattern='tile';
+let mine=read(PKEY,[]),items=[],cur=null,busy=false,cmp=false,dl=null,nid=0,past=[],next=[],lastK='',lastT=0;
+const logos=new Map(),logo=()=>S.logo?logos.get(S.logo):null;
+const NUM=['olw','op','size','ang','gap','lscale','ls','q'],CK=['raw','showText','outl','shad'],VAL=['text','text2','lpos','font','col','fmt','max','fname'];
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const say=t=>$('msg').textContent=t,eff=it=>it?.o?{...S,...it.o}:S;
+if(!mk(1,1).toDataURL('image/webp').startsWith('data:image/webp')){document.querySelector('[value=webp]').remove();if(S.fmt==='webp')S.fmt='png'}
+
+/* 되돌리기 */
+const snap=()=>({S:{...S},o:new Map(items.map(i=>[i.id,i.o&&{...i.o}]))});
+function keep(k){const t=Date.now();if(k&&k===lastK&&t-lastT<900){lastT=t;return}lastK=k;lastT=t;past.push(snap());if(past.length>80)past.shift();next=[]}
+function back(a,b){if(!a.length||busy)return;b.push(snap());const s=a.pop();S=s.S;items.forEach(i=>i.o=s.o.get(i.id)||null);lastK='';write(KEY,S);sync();list()}
+function put(o){if(o.pattern&&!PAT.some(p=>p[0]===o.pattern))o={...o,pattern:'tile'};for(const k in o)(LOOK.includes(k)&&cur?.o?cur.o:S)[k]=o[k];if(!write(KEY,S))say('로고가 커서 설정을 저장하지 못했어요. 다음에 열 때 다시 넣어 주세요.');sync()}
+
+/* 워터마크 한 개 그리기 */
+const dark=h=>{const n=parseInt(h.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<128};
+function stamp(e,w){
+  const L=logo(),T=e.showText?[[e.text.trim(),100],[e.text2.trim(),e.text.trim()?58:100]].filter(a=>a[0]):[];
+  if(!L&&!T.length)return null;
+  const [fam,wt]=e.font.split('|'),f=p=>`${wt||400} ${p}px "${fam}","IBM Plex Sans KR","Malgun Gothic",sans-serif`,m=mk(1,1).getContext('2d');
+  const rows=T.map(([t,p])=>{m.font=f(p);const ch=e.ls?[...t]:[t],g=p*e.ls/100,ws=ch.map(c=>m.measureText(c).width);return{ch,ws,g,p,w:Math.max(1,ws.reduce((a,b)=>a+b,0)+g*(ch.length-1)),h:p*1.25}});
+  const tw=Math.max(0,...rows.map(r=>r.w)),th=rows.reduce((a,r)=>a+r.h,0);
+  let lw=0,lh=0,gx=0,gy=0;const left=e.lpos==='left'&&rows.length;
+  if(L){if(!rows.length){lw=300;lh=lw*L.height/L.width}else if(left){lh=th*1.4*e.lscale/100;lw=lh*L.width/L.height;gx=24}else{lw=tw*e.lscale/100;lh=lw*L.height/L.width;gy=14}}
+  const P=rows.length?14:4,U=(left?lw+gx+tw:Math.max(lw,tw))+P*2,V=(left?Math.max(lh,th):lh+gy+th)+P*2,k=w/U,c=mk(w,V*k),x=c.getContext('2d');
+  x.scale(k,k);x.imageSmoothingQuality='high';
+  const sh=on=>{x.shadowColor=on&&e.shad?'rgba(0,0,0,.7)':'transparent';x.shadowBlur=8*k;x.shadowOffsetX=x.shadowOffsetY=4*k};
+  if(L){sh(1);x.drawImage(L,left?P:(U-lw)/2,left?(V-lh)/2:P,lw,lh)}
+  const cx=left?P+lw+gx+tw/2:U/2;let y=left?(V-th)/2:P+lh+gy;
+  x.textBaseline='middle';x.lineJoin='round';x.fillStyle=e.col;x.strokeStyle=dark(e.col)?'rgba(255,255,255,.55)':'rgba(0,0,0,.55)';
+  for(const r of rows){
+    x.font=f(r.p);x.lineWidth=r.p*e.olw/100*(+wt<500?.5:1);
+    const each=fn=>{let X=cx-r.w/2;r.ch.forEach((t,i)=>{x[fn](t,X,y+r.h/2);X+=r.ws[i]+r.g})};
+    sh(1);if(e.outl){each('strokeText');sh(0)}each('fillText');sh(0);y+=r.h;
+  }
+  return c;
+}
+function center(e,W,H,w,h){
+  if(!e.anc)return[e.x*W,e.y*H];
+  const a=e.ang*Math.PI/180,C=Math.abs(Math.cos(a)),N=Math.abs(Math.sin(a)),bw=(w*C+h*N)/2,bh=(w*N+h*C)/2,p=Math.min(W,H)*.03;
+  return[e.anc[1]==='l'?p+bw:e.anc[1]==='r'?W-p-bw:W/2,e.anc[0]==='t'?p+bh:e.anc[0]==='b'?H-p-bh:H/2];
+}
+function mark(c,e){
+  const x=c.getContext('2d'),W=c.width,H=c.height,s=stamp(e,Math.sqrt(W*H)*e.size/100);if(!s)return null;
+  const w=s.width,h=s.height,one=e.pattern==='one',[px,py]=one?center(e,W,H,w,h):[W*(e.anc?.5:e.x),H*(e.anc?.5:e.y)];
+  x.save();x.globalAlpha=e.op/100;x.imageSmoothingQuality='high';x.translate(px,py);const A=e.ang*Math.PI/180,cross=e.pattern==='cross';if(!cross)x.rotate(e.pattern==='rev'?-A:A);
+  if(one)x.drawImage(s,-w/2,-h/2);
+  else{
+    const g=w*e.gap/100,C=Math.abs(Math.cos(A)),N=Math.abs(Math.sin(A)),dx=cross?w*C+h*N+g*.6:w+g,dy=cross?w*N+h*C+g*.35:h+g*.8,R=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(p=>Math.hypot(p[0]-px,p[1]-py))),nx=Math.ceil(R/dx)+1,ny=Math.ceil(R/dy)+1;
+    const t=Math.max(1,Math.sqrt(W*H)*.0016),line=(a,b,c2,d)=>{if(e.outl){x.strokeStyle=dark(e.col)?'rgba(255,255,255,.4)':'rgba(0,0,0,.4)';x.lineWidth=t*2;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()}x.strokeStyle=e.col;x.lineWidth=t;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()};
+    if(e.pattern==='grid')for(let j=-ny*2;j<=ny*2;j++){const q=(j+.5)*dy;if(Math.abs(q)<R+dy)line(-R,q,R,q)}
+    if(e.pattern==='grid')for(let i=-nx;i<=nx;i++)line((i+.5)*dx,-R,(i+.5)*dx,R);
+    for(let j=-ny;j<=ny;j++)for(let i=-nx;i<=nx;i++){
+      const X=i*dx+(j%2&&e.pattern!=='grid'?dx/2:0),Y=j*dy;
+      if(cross){x.save();x.translate(X,Y);x.rotate(j%2?-A:A);x.drawImage(s,-w/2,-h/2);x.restore()}
+      else x.drawImage(s,X-w/2,Y-h/2);
+    }
+  }
+  x.restore();return[px/W,py/H];
+}
+function fit(img,max,white){
+  const k=max?Math.min(1,max/Math.max(img.width,img.height)):1,c=mk(img.width*k,img.height*k),x=c.getContext('2d');
+  if(white){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+  x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);return c;
+}
+
+/* 화면 */
+let raf=0,at=[.5,.5];
+const pic=document.querySelector('.pic');
+function size(){const q=getComputedStyle(pic),W=pic.clientWidth-parseFloat(q.paddingLeft)*2,H=pic.clientHeight-parseFloat(q.paddingTop)*2,k=Math.min(W/view.width,H/view.height);view.style.width=view.width*k+'px';view.style.height=view.height*k+'px'}
+const ro=new ResizeObserver(size);ro.observe(pic);
+const draw=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+function paint(){
+  raf=0;const e=eff(cur);$('drop').hidden=!!cur;view.hidden=$('cmp').hidden=$('cap').hidden=!cur;if(!cur)return;const src=cur.prev;
+  view.width=src.width;view.height=src.height;view.getContext('2d').drawImage(src,0,0);size();
+  if(!cmp)at=mark(view,e)||at;
+  view.style.touchAction=e.pattern==='one'?'none':'pan-y';
+  $('cap').textContent=`${cur.file.name} · ${cur.w}×${cur.h}`;
+}
+const btns=(id,arr,fn)=>{$(id).innerHTML=arr.map(([v,t])=>`<button type="button" data-v="${v}">${id==='anc'?'':t}</button>`).join('');[...$(id).children].forEach((b,i)=>{b.setAttribute('aria-label',arr[i][1]);b.onclick=()=>fn(arr[i][0])})};
+btns('pattern',PAT,v=>{keep();const e=eff(cur),o={pattern:v};if(v==='one'&&e.pattern!=='one'){o.anc=e.anc||'mc'}put(o)});
+btns('anc',ANC,v=>{keep();put({anc:v})});
+btns('pre',PRE.map(p=>[p[0],p[0]]),v=>{keep();put(PRE.find(p=>p[0]===v)[1]);fonts();say(`‘${v}’ 설정을 적용했어요.`)});
+function presets(){
+  $('mine').hidden=!mine.length;
+  $('mine').replaceChildren(...mine.map(p=>{
+    const s=document.createElement('span'),a=document.createElement('button'),x=document.createElement('button');a.type=x.type='button';
+    a.textContent=p.n;a.onclick=()=>{keep();put(p.s);fonts();say(`‘${p.n}’ 설정을 적용했어요.`)};
+    x.textContent='×';x.setAttribute('aria-label',p.n+' 지우기');
+    x.onclick=()=>{if(x.dataset.sure){mine=mine.filter(o=>o!==p);write(PKEY,mine);presets();say(`‘${p.n}’ 설정을 지웠어요.`)}else{x.dataset.sure=1;x.textContent='지우기';setTimeout(()=>{delete x.dataset.sure;x.textContent='×'},3000)}};
+    s.append(a,x);return s}));
+}
+$('padd').onclick=()=>{
+  const n=$('pname').value.trim();if(!n){say('프리셋 이름을 써 주세요.');$('pname').focus();return}
+  if(mine.length>=12&&!mine.some(p=>p.n===n)){say('프리셋은 12개까지 저장할 수 있어요.');return}
+  const {logo:_,...s}=eff(cur),had=mine.some(p=>p.n===n);mine=[...mine.filter(p=>p.n!==n),{n,s}];
+  say(write(PKEY,mine)?`‘${n}’ 설정을 ${had?'덮어썼어요':'저장했어요'}. 로고 파일은 빼고 저장돼요.`:'이 브라우저에서는 설정을 저장할 수 없어요.');$('pname').value='';presets();
+};
+$('pname').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('padd').click()}};
+function sync(){
+  const e=eff(cur);
+  [...NUM,...VAL].forEach(i=>{if($(i).value!==String(e[i]))$(i).value=e[i]});CK.forEach(i=>$(i).checked=e[i]);
+  NUM.forEach(i=>document.querySelector(`label[for=${i}] output`).textContent=e[i]+(i==='ang'?'°':'%'));
+  for(const b of $('pattern').children)b.setAttribute('aria-pressed',b.dataset.v===e.pattern);
+  for(const b of $('anc').children)b.setAttribute('aria-pressed',b.dataset.v===e.anc);
+  $('ancbox').hidden=e.pattern!=='one';$('gapbox').hidden=e.pattern==='one';$('tbox').hidden=!e.showText;
+  $('olbox').hidden=!e.outl;$('nologo').hidden=!S.logo;$('lbox').hidden=!S.logo||!e.showText;$('logot').textContent=S.logo?'로고 바꾸기':'로고 넣기';
+  $('outbox').hidden=S.raw;$('rawn').hidden=!S.raw;$('qbox').hidden=S.raw||S.fmt==='png';$('solobox').hidden=items.length<2;$('solo').checked=!!cur?.o;
+  $('fex').textContent='{이름}은 원래 파일 이름, {번호}는 순서예요. 예: '+nameOf(cur||{file:{name:'그림.png'}},0);
+  buttons();draw();
+}
+function buttons(){
+  const n=items.length;$('save').disabled=!n||busy;$('one').disabled=busy;$('one').hidden=n<2;$('undo').disabled=!past.length||busy;$('redo').disabled=!next.length||busy;
+  $('save').textContent=busy?'만드는 중…':n>1?`${n}장 모두 저장 (ZIP)`:n?'워터마크 넣어서 저장':'그림을 먼저 넣어 주세요';
+}
+function list(){
+  $('list').replaceChildren(...items.map(it=>{
+    const d=document.createElement('div'),b=document.createElement('button'),x=document.createElement('button');
+    b.type=x.type='button';b.className='t';b.setAttribute('aria-pressed',it===cur);b.setAttribute('aria-label',it.file.name+' 보기');b.append(it.thumb);b.onclick=()=>{cur=it;list();sync()};
+    x.className='x';x.textContent='×';x.setAttribute('aria-label',it.file.name+' 목록에서 빼기');x.disabled=busy;
+    x.onclick=()=>{items=items.filter(o=>o!==it);if(cur===it)cur=items[0]||null;list();sync()};
+    d.append(b,x);if(it.o){const i=document.createElement('i');i.textContent='개별';d.append(i)}return d}));
+  buttons();
+}
+async function add(files){
+  if(busy||!files.length)return;const bad=[];
+  for(const file of files){
+    try{const b=await createImageBitmap(file),prev=fit(b,1400);items.push({id:++nid,file,w:b.width,h:b.height,prev,thumb:fit(prev,200),o:null});b.close();cur=items.at(-1)}
+    catch{bad.push(file.name)}
+  }
+  list();sync();say(bad.length?`열 수 없는 파일: ${bad.join(', ')} (PNG, JPG, WebP로 넣어 주세요)`:'');
+}
+
+/* 저장 */
+const EXT={png:'png',jpeg:'jpg',webp:'webp'};
+function nameOf(it,i){const n=it.file.name.replace(/\.[^.]+$/,'');return((S.fname.trim()||DEF.fname).replaceAll('{이름}',()=>n).replaceAll('{번호}',String(i+1).padStart(2,'0')).replace(/[\\/:*?"<>|]/g,'_')||'그림')+'.'+EXT[S.raw?'png':S.fmt]}
+async function make(it){
+  const b=await createImageBitmap(it.file),F=S.raw?'png':S.fmt,c=fit(b,S.raw?0:+S.max,F==='jpeg');b.close();mark(c,eff(it));
+  const blob=await new Promise(r=>c.toBlob(r,'image/'+F,S.q/100));c.width=c.height=1;if(!blob)throw Error('big');return blob;
+}
+async function give(filename,data){
+  if(dl)return dl.save({filename,data});
+  if(window.claude)throw Error('frame');
+  const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+async function run(todo){
+  if(busy||!todo.length)return;
+  if(!logo()&&!(S.showText&&(S.text.trim()||S.text2.trim()))){say('워터마크 문구를 쓰거나 로고를 넣어 주세요.');return}
+  if(todo.length>1&&!window.JSZip){say('ZIP 기능을 불러오지 못했어요. 한 장씩 저장해 주세요.');return}
+  busy=true;list();let step='make';
+  try{
+    await fonts();let blob,name;
+    if(todo.length===1){say('만드는 중…');blob=await make(todo[0]);name=nameOf(todo[0],items.indexOf(todo[0]))}
+    else{
+      const z=new JSZip(),used=new Set();
+      for(let i=0;i<todo.length;i++){
+        say(`${i+1} / ${todo.length}장 만드는 중…`);const b=await make(todo[i]),base=nameOf(todo[i],i);
+        let n=base,k=2;while(used.has(n))n=base.replace(/(\.\w+)$/,`_${k++}$1`);used.add(n);z.file(n,b);
+      }
+      blob=await z.generateAsync({type:'blob'});name='워터마크_그림.zip';
+    }
+    step='save';await give(name,blob);say(`${todo.length}장을 만들었어요.`);
+  }catch(e){say(step==='make'?'그림이 너무 커서 만들지 못했어요. 긴 변 크기를 줄여 보세요.':e.message==='frame'?'이 화면에서는 저장할 수 없어요.':'저장이 취소됐거나 막혔어요. 다시 눌러 주세요.')}
+  busy=false;list();
+}
+
+/* 입력 */
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('input',e=>{
+  const i=e.target.id;if(i==='solo'||!(NUM.includes(i)||VAL.includes(i)||CK.includes(i)))return;
+  keep(i);put({[i]:NUM.includes(i)?+e.target.value:CK.includes(i)?e.target.checked:e.target.value});if(i==='font'||i==='text'||i==='text2')fonts();
+});
+$('solo').onchange=e=>{if(!cur)return;keep();cur.o=e.target.checked?Object.fromEntries(LOOK.map(k=>[k,S[k]])):null;list();sync()};
+const fonts=()=>{const [f,w]=S.font.split('|');return Promise.race([document.fonts.load(`${w||400} 40px "${f}"`,(S.text+S.text2)||'가'),new Promise(r=>setTimeout(r,4000))]).then(draw,()=>{})};
+const loadLogo=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>{logos.set(u,i);r()};i.onerror=j;i.src=u});
+$('logofile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const b=await createImageBitmap(f),u=fit(b,900).toDataURL('image/png');b.close();await loadLogo(u);keep();say('');put({logo:u})}
+  catch{say('로고 파일을 열 수 없어요. 배경이 투명한 PNG를 넣어 주세요.')}
+};
+$('nologo').onclick=()=>{keep();put({logo:'',showText:true})};
+$('reset').onclick=()=>{keep();if(cur)cur.o=null;S={...DEF};put({});list();fonts();say('처음 설정으로 돌렸어요. 되돌리기로 취소할 수 있어요.')};
+$('undo').onclick=()=>{back(past,next);fonts()};$('redo').onclick=()=>{back(next,past);fonts()};
+$('cmp').onclick=()=>{cmp=!cmp;$('cmp').setAttribute('aria-pressed',cmp);draw()};
+$('pick').onchange=e=>{const l=[...e.target.files];e.target.value='';add(l)};
+$('save').onclick=()=>run(items);$('one').onclick=()=>run([cur]);
+const cl=v=>Math.min(1,Math.max(0,v)),move=(x,y)=>put({anc:'',x:cl(x),y:cl(y)});
+let drag=null;
+view.onpointerdown=e=>{if(cmp||e.button)return;drag={X:e.clientX,Y:e.clientY,at,on:false};view.setPointerCapture(e.pointerId)};
+view.onpointermove=e=>{if(!drag)return;const r=view.getBoundingClientRect(),a=e.clientX-drag.X,b=e.clientY-drag.Y;if(!drag.on){if(Math.hypot(a,b)<4)return;drag.on=true;keep()}move(drag.at[0]+a/r.width,drag.at[1]+b/r.height)};
+view.onpointerup=view.onpointercancel=()=>drag=null;
+view.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d||cmp)return;e.preventDefault();keep('arrow');move(at[0]+d[0]*.01,at[1]+d[1]*.01)};
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.target.type==='text')return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}else if(k==='y'){e.preventDefault();$('redo').click()}});
+const over=v=>document.body.classList.toggle('over',v);
+addEventListener('dragover',e=>{e.preventDefault();over(true)});addEventListener('dragleave',e=>{if(!e.relatedTarget)over(false)});
+addEventListener('drop',e=>{e.preventDefault();over(false);add([...e.dataTransfer.files])});
+addEventListener('paste',e=>{const l=[...e.clipboardData.files];if(l.length){e.preventDefault();add(l)}});
+const TAB=[['text','문구'],['place','배치'],['deco','꾸미기'],['pre','프리셋'],['save','저장'],['help','사용법']];
+function tab(t){document.querySelectorAll('[data-t]').forEach(x=>x.hidden=x.dataset.t!==t);for(const b of $('tabs').children){const on=b.dataset.v===t;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)}}
+$('tabs').innerHTML=TAB.map(([v,n])=>`<button type="button" role="tab" data-v="${v}">${n}</button>`).join('');
+$('tabs').onclick=e=>{const v=e.target.dataset.v;if(v)tab(v)};tab('text');
+presets();sync();fonts();if(S.logo)loadLogo(S.logo).then(draw,()=>{});
+window.claude?.use?.('downloads').then(d=>dl=d,()=>{});
+}
+</script></body></html>
