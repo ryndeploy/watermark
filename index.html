@@ -70,7 +70,7 @@ input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--line
 #pattern{display:grid;grid-template-columns:.75fr .75fr 1.15fr 1.15fr 1.15fr;gap:5px}#pattern button{padding:8px 0;font-size:14px}
 #tabs{display:flex;gap:4px;padding:20px 0 4px}#tabs button{flex:1 1 auto;padding:8px 4px;font-size:14px}.g h2{position:absolute;clip-path:inset(50%)}.ab{display:flex;gap:16px;align-items:center}#sl{flex:1}.fc{display:grid;grid-template-columns:1fr 84px;gap:10px}
 .bgr{display:grid;grid-template-columns:1fr 64px;gap:14px;align-items:center}.bgr input[type=color],.r input{transition:opacity .15s}input:disabled{opacity:.3}
-.r{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:10px;align-items:center;min-height:32px}.r label{font-weight:500}.r output{text-align:right}.half{display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}.lg{align-items:center}.lg .ck{margin-left:auto}#lbox{align-items:center}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) 60px;gap:10px;align-items:center;min-height:32px}.r label{font-weight:500}.num{display:flex;align-items:center;gap:3px;color:var(--soft)}.num input{appearance:textfield;-moz-appearance:textfield;width:44px;height:28px;padding:0 4px;text-align:right;border:1px solid var(--line);border-radius:6px;background:var(--field);color:#fff;font-size:15px}.num input:hover{border-color:#777}.num input::-webkit-inner-spin-button{appearance:none;margin:0}.half{display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}.lg{align-items:center}.lg .ck{margin-left:auto}#lbox{align-items:center}
 html:not(.wide) .main{gap:7px;padding:8px 0}html:not(.wide) .half{gap:7px}html:not(.wide) .main .ck{min-height:36px}html:not(.wide) .main :is(input[type=text],input[type=color],select,button,.btn){min-height:38px;height:38px;padding-block:3px}
 .wide main{grid-template-columns:minmax(0,1fr) 660px}.wide .main{grid-template-columns:1fr 1fr;gap:28px}.wide .g:not(.main){max-width:460px}
 #anc{display:grid;grid-template-columns:repeat(3,38px);gap:6px}#anc button{padding:0;min-height:38px}#anc button::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
@@ -90,14 +90,14 @@ small{font-size:14px;color:var(--soft);display:block}
 <div><label class="lab" for="text2">둘째 줄 (선택)</label><input type="text" id="text2" maxlength="60" placeholder="무단 도용 금지" autocomplete="off"></div></div>
 <div class="fc"><div><label class="lab" for="font">글꼴</label><select id="font"><optgroup label="고딕"><option value="IBM Plex Sans KR|100">아주 얇은 고딕</option><option value="IBM Plex Sans KR|300">얇은 고딕</option><option value="IBM Plex Sans KR|500">중간 고딕</option><option value="IBM Plex Sans KR|700">굵은 고딕</option><option value="Gowun Dodum|400">부드러운 돋움</option><option value="Orbit|400">오르빗</option></optgroup><optgroup label="명조"><option value="Nanum Myeongjo|400">얇은 명조</option><option value="Nanum Myeongjo|800">굵은 명조</option><option value="Gowun Batang|400">고운 바탕</option><option value="Hahmlet|400">함렛</option><option value="Song Myung|400">붓 느낌 명조</option><option value="Diphylleia|400">산하엽</option></optgroup><optgroup label="제목체"><option value="Do Hyeon|400">각진 제목체</option><option value="Black Han Sans|400">아주 굵은 제목체</option><option value="Jua|400">둥근 제목체</option><option value="Gugi|400">구기</option><option value="Stylish|400">스타일리시</option><option value="Yeon Sung|400">연성</option><option value="Dongle|400">동글</option></optgroup><optgroup label="손글씨"><option value="Nanum Pen Script|400">펜 손글씨</option><option value="Nanum Brush Script|400">붓 손글씨</option><option value="Gaegu|300">얇은 개구</option><option value="Gaegu|700">굵은 개구</option><option value="Gamja Flower|400">감자꽃</option><option value="Hi Melody|400">하이멜로디</option><option value="Poor Story|400">서툰 이야기</option><option value="East Sea Dokdo|400">동해 독도</option><option value="Single Day|400">싱글데이</option></optgroup><optgroup label="영문 전용"><option value="Dancing Script|400">Dancing Script 필기체</option><option value="Great Vibes|400">Great Vibes 우아한 서명</option><option value="Pacifico|400">Pacifico 둥근 필기체</option><option value="Caveat|400">Caveat 손글씨</option><option value="Playfair Display|400">Playfair Display 세리프</option><option value="Cinzel|400">Cinzel 고전 대문자</option><option value="Bebas Neue|400">Bebas Neue 좁은 제목</option><option value="Special Elite|400">Special Elite 타자기</option><option value="Space Mono|400">Space Mono 고정폭</option></optgroup></select></div><div><label class="lab" for="col">글자색</label><input type="color" id="col"></div></div>
 <div id="pattern"></div>
-<div class="ab"><div id="ancbox"><div id="anc" role="group" aria-label="위치"></div></div><div id="sl"><div class="r"><label for="op">진하기</label><input type="range" id="op" min="3" max="100"><output for="op"></output></div><div class="r"><label for="size">크기</label><input type="range" id="size" min="8" max="100"><output for="size"></output></div><div class="r"><label for="ang">기울기</label><input type="range" id="ang" min="-90" max="90" step="5"><output for="ang"></output></div><div id="gapbox"><div class="r"><label for="gap">간격</label><input type="range" id="gap" min="10" max="200" step="5"><output for="gap"></output></div></div></div></div>
+<div class="ab"><div id="ancbox"><div id="anc" role="group" aria-label="위치"></div></div><div id="sl"><div class="r"><label for="op">진하기</label><input type="range" id="op" min="3" max="100"><span class="num"><input type="number" id="op-n" inputmode="numeric" aria-label="진하기 숫자로 입력">%</span></div><div class="r"><label for="size">크기</label><input type="range" id="size" min="8" max="100"><span class="num"><input type="number" id="size-n" inputmode="numeric" aria-label="크기 숫자로 입력">%</span></div><div class="r"><label for="ang">기울기</label><input type="range" id="ang" min="-90" max="90"><span class="num"><input type="number" id="ang-n" inputmode="text" aria-label="기울기 숫자로 입력">°</span></div><div id="gapbox"><div class="r"><label for="gap">간격</label><input type="range" id="gap" min="10" max="200"><span class="num"><input type="number" id="gap-n" inputmode="numeric" aria-label="간격 숫자로 입력">%</span></div></div></div></div>
 <label class="ck" id="solobox"><input type="checkbox" id="solo">지금 보는 것만 배치 따로 설정</label></div>
 <div class="half"><div class="bgr"><label class="ck sw">글자 테두리<input type="checkbox" role="switch" id="outl"></label><input type="color" id="olc" aria-label="테두리 색"></div>
-<div class="r"><label for="olw">테두리 두께</label><input type="range" id="olw" min="1" max="30"><output for="olw"></output></div>
-<div class="r"><label for="ls">자간</label><input type="range" id="ls" min="-10" max="80" step="2"><output for="ls"></output></div>
+<div class="r"><label for="olw">테두리 두께</label><input type="range" id="olw" min="1" max="30"><span class="num"><input type="number" id="olw-n" inputmode="numeric" aria-label="테두리 두께 숫자로 입력">%</span></div>
+<div class="r"><label for="ls">자간</label><input type="range" id="ls" min="-10" max="80"><span class="num"><input type="number" id="ls-n" inputmode="text" aria-label="자간 숫자로 입력">%</span></div>
 <div class="bgr"><label class="ck sw">문서 배경색<input type="checkbox" role="switch" id="bgon"></label><input type="color" id="bg" aria-label="문서 배경색 고르기"></div>
 <div class="wrap lg"><label class="btn"><span id="logot">로고 넣기</span><input type="file" id="logofile" accept="image/*"></label><button type="button" id="nologo">로고 빼기</button><label class="ck">그림자<input type="checkbox" id="shad"></label></div>
-<div id="lbox" class="fc"><div><div class="r"><label for="lscale">로고 비율</label><input type="range" id="lscale" min="10" max="150" step="5"><output for="lscale"></output></div></div><select id="lpos" aria-label="로고 자리"><option value="top">위</option><option value="left">왼쪽</option></select></div>
+<div id="lbox" class="fc"><div><div class="r"><label for="lscale">로고 비율</label><input type="range" id="lscale" min="10" max="150"><span class="num"><input type="number" id="lscale-n" inputmode="numeric" aria-label="로고 비율 숫자로 입력">%</span></div></div><select id="lpos" aria-label="로고 자리"><option value="top">위</option><option value="left">왼쪽</option></select></div>
 <button type="button" id="gopre">지금 설정을 내 프리셋으로 저장</button></div></section>
 
 <section class="g" data-t="save"><h2>저장</h2>
@@ -105,7 +105,7 @@ small{font-size:14px;color:var(--soft);display:block}
 <small id="rawn">원본 크기 그대로, 압축 손실이 없는 PNG로 저장해요. 원본이 JPG면 용량이 커질 수 있어요. PDF와 워드는 항상 원래 내용 그대로예요.</small>
 <div class="two" id="outbox"><div><label class="lab" for="fmt">형식</label><select id="fmt"><option value="png">PNG</option><option value="jpeg">JPG</option><option value="webp">WebP</option></select></div>
 <div><label class="lab" for="max">긴 변 크기</label><select id="max"><option value="0">원본 크기</option><option value="3000">3000px</option><option value="2000">2000px</option><option value="1500">1500px</option><option value="1000">1000px</option></select></div></div>
-<div id="qbox"><label class="lab" for="q">화질 <output for="q"></output></label><input type="range" id="q" min="40" max="100"></div>
+<div id="qbox"><label class="lab" for="q">화질 <span class="num"><input type="number" id="q-n" inputmode="numeric" aria-label="화질 숫자로 입력">%</span></label><input type="range" id="q" min="40" max="100"></div>
 <div><label class="lab" for="fname">파일 이름</label><input type="text" id="fname" maxlength="80" autocomplete="off"><small id="fex"></small></div>
 <button type="button" id="reset">설정 처음으로</button></section>
 <section class="g how" data-t="help"><h2>사용법</h2><p><b>파일을 넣어요</b><br>그림, PDF, 워드(.docx)를 섞어서 여러 개 넣어도 돼요. 문서는 모든 페이지에 들어가요.</p><p><b>워터마크를 맞춰요</b><br>문구를 쓰고 배치를 고르세요. 미리보기에서 끌면 자리가 옮겨져요. PDF와 워드는 배경색도 바꿀 수 있어요.</p><p><b>저장해요</b><br>하나씩 따로, ZIP 하나로, 지금 보는 것만 중에 고르세요. 원본 파일은 바뀌지 않아요.</p><p><b>워드는 지우기 쉬워요</b><br>도용을 막으려면 PDF로 저장해서 넣는 게 안전해요.</p><p><b>파일은 올라가지 않아요</b><br>모든 작업이 이 브라우저 안에서만 이뤄져요.</p><small>만든 사람 @ry0_ng</small></section>
@@ -231,7 +231,7 @@ $('pname').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();
 function sync(){
   const e=eff(cur);
   [...NUM,...VAL].forEach(i=>{if($(i).value!==String(e[i]))$(i).value=e[i]});CK.forEach(i=>$(i).checked=e[i]);
-  NUM.forEach(i=>document.querySelector(`output[for=${i}]`).textContent=e[i]+(i==='ang'?'°':'%'));
+  NUM.forEach(i=>{const n=$(i+'-n');n.disabled=i==='olw'&&!e.outl;if(n!==document.activeElement)n.value=e[i]});
   for(const b of $('pattern').children)b.setAttribute('aria-pressed',b.dataset.v===e.pattern);
   for(const b of $('anc').children)b.setAttribute('aria-pressed',b.dataset.v===e.anc);
   $('ancbox').hidden=e.pattern!=='one';$('gapbox').hidden=e.pattern==='one';
@@ -444,6 +444,13 @@ $('f').addEventListener('input',e=>{
   const i=e.target.id;if(i==='olc'){keep(i);put({olc:e.target.value});return}if(i==='solo'||!(NUM.includes(i)||VAL.includes(i)||CK.includes(i)))return;
   keep(i);put({[i]:NUM.includes(i)?+e.target.value:CK.includes(i)?e.target.checked:e.target.value,...(i==='col'?{colset:true}:{})});if(i==='font'||i==='text'||i==='text2')fonts();if(i==='bg'||i==='bgon')say(S.bgon?'PDF와 워드에만 들어가요. 진한 색이면 글씨가 자동으로 밝아져요.':'');
 });
+for(const i of NUM){
+  const n=$(i+'-n'),a=+$(i).min,b=+$(i).max,go=v=>{if(v!==eff(cur)[i]){keep(i);put({[i]:v})}};n.min=a;n.max=b;n.title=`${a} ~ ${b}`;
+  n.onfocus=()=>n.select();
+  n.oninput=()=>{const v=Math.round(+n.value);if(n.value!==''&&v>=a&&v<=b)go(v)};
+  n.onchange=()=>{if(n.value!=='')go(Math.min(b,Math.max(a,Math.round(+n.value))));n.value=eff(cur)[i]};
+  n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();n.blur()}};
+}
 $('solo').onchange=e=>{if(!cur)return;keep();cur.o=e.target.checked?Object.fromEntries(LOOK.map(k=>[k,S[k]])):null;list();sync()};
 const css={'IBM Plex Sans KR':Promise.resolve()};
 const face=(f,w)=>css[f+w]??=css[f]??new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${f.replaceAll(' ','+')}${w==400?'':':wght@'+w}&display=swap`;l.onload=r;l.onerror=()=>{delete css[f+w];l.remove();say('글꼴을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');r()};document.head.append(l)});
@@ -466,7 +473,7 @@ view.onpointerdown=e=>{if(cmp||e.button)return;drag={X:e.clientX,Y:e.clientY,at,
 view.onpointermove=e=>{if(!drag)return;const r=view.getBoundingClientRect(),a=e.clientX-drag.X,b=e.clientY-drag.Y;if(!drag.on){if(Math.hypot(a,b)<4)return;drag.on=true;keep()}move(drag.at[0]+a/r.width,drag.at[1]+b/r.height)};
 view.onpointerup=view.onpointercancel=()=>drag=null;
 view.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d||cmp)return;e.preventDefault();keep('arrow');move(at[0]+d[0]*.01,at[1]+d[1]*.01)};
-addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.target.type==='text')return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}else if(k==='y'){e.preventDefault();$('redo').click()}});
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||/^(text|number)$/.test(e.target.type))return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}else if(k==='y'){e.preventDefault();$('redo').click()}});
 const over=v=>document.body.classList.toggle('over',v);
 addEventListener('dragover',e=>{e.preventDefault();over(true)});addEventListener('dragleave',e=>{if(!e.relatedTarget)over(false)});
 addEventListener('drop',e=>{e.preventDefault();over(false);add([...e.dataTransfer.files])});
