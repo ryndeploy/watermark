@@ -69,6 +69,7 @@ input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--line
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #pattern{display:grid;grid-template-columns:.8fr .8fr 1.2fr 1.2fr .8fr;gap:6px}#pattern button{padding:8px 0;font-size:14px}
 #tabs{display:flex;gap:4px;padding:20px 0 4px}#tabs button{flex:1 1 auto;padding:8px 4px;font-size:14px}.g h2{position:absolute;clip-path:inset(50%)}.ab{display:flex;gap:18px;align-items:flex-start}#sl{flex:1}#sl.col{grid-template-columns:1fr;gap:4px}.fc{display:grid;grid-template-columns:1fr 84px;gap:10px}
+.bgr{display:grid;grid-template-columns:1fr 84px;gap:14px;align-items:center}
 #anc{display:grid;grid-template-columns:repeat(3,48px);gap:6px}#anc button{padding:0}#anc button::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
 #mine span{display:inline-flex}#mine button:first-child{border-radius:8px 0 0 8px}#mine button+button{border-radius:0 8px 8px 0;border-left:0;padding:8px 12px}
 .addp{display:grid;grid-template-columns:1fr auto;gap:8px}
@@ -90,10 +91,10 @@ small{font-size:14px;color:var(--soft);display:block}
 <label class="ck" id="solobox"><input type="checkbox" id="solo">지금 보는 것만 배치 따로 설정</label></section>
 
 <section class="g" data-t="deco"><h2>꾸미기와 로고</h2>
-<label class="ck sw">글자 넣기<input type="checkbox" role="switch" id="showText"></label>
+<div class="bgr"><label class="ck sw">문서 배경색<input type="checkbox" role="switch" id="bgon"></label><input type="color" id="bg" aria-label="문서 배경색 고르기"></div>
+<div class="two"><label class="ck sw">글자 넣기<input type="checkbox" role="switch" id="showText"></label><label class="ck sw">그림자<input type="checkbox" role="switch" id="shad"></label></div>
 <div><label class="ck sw">글자 테두리<input type="checkbox" role="switch" id="outl"></label>
 <div id="olbox"><label class="lab" for="olw">테두리 두께 <output></output></label><input type="range" id="olw" min="1" max="20"></div></div>
-<label class="ck sw">그림자<input type="checkbox" role="switch" id="shad"></label>
 <div><label class="lab" for="ls">자간 <output></output></label><input type="range" id="ls" min="-10" max="80" step="2"></div>
 <div class="wrap"><label class="btn"><span id="logot">로고 넣기</span><input type="file" id="logofile" accept="image/*"></label><button type="button" id="nologo">로고 빼기</button></div>
 <div id="lbox" class="two"><div><label class="lab" for="lscale">로고 비율 <output></output></label><input type="range" id="lscale" min="10" max="150" step="5"></div><div><label class="lab" for="lpos">로고 자리</label><select id="lpos"><option value="top">글자 위</option><option value="left">글자 왼쪽</option></select></div></div></section>
@@ -106,7 +107,7 @@ small{font-size:14px;color:var(--soft);display:block}
 <div id="qbox"><label class="lab" for="q">화질 <output></output></label><input type="range" id="q" min="40" max="100"></div>
 <div><label class="lab" for="fname">파일 이름</label><input type="text" id="fname" maxlength="80" autocomplete="off"><small id="fex"></small></div>
 <button type="button" id="reset">설정 처음으로</button></section>
-<section class="g how" data-t="help"><h2>사용법</h2><p><b>파일을 넣어요</b><br>그림, PDF, 워드(.docx)를 섞어서 여러 개 넣어도 돼요. 문서는 모든 페이지에 들어가요.</p><p><b>워터마크를 맞춰요</b><br>문구를 쓰고 배치를 고르세요. 미리보기에서 끌면 자리가 옮겨져요. 흰 종이에서는 밝은 글자색이 진회색으로 바뀌어요.</p><p><b>저장해요</b><br>하나씩 따로, ZIP 하나로, 지금 보는 것만 중에 고르세요. 원본 파일은 바뀌지 않아요.</p><p><b>워드는 지우기 쉬워요</b><br>도용을 막으려면 PDF로 저장해서 넣는 게 안전해요.</p><p><b>파일은 올라가지 않아요</b><br>모든 작업이 이 브라우저 안에서만 이뤄져요.</p><small>만든 사람 @ry0_ng</small></section>
+<section class="g how" data-t="help"><h2>사용법</h2><p><b>파일을 넣어요</b><br>그림, PDF, 워드(.docx)를 섞어서 여러 개 넣어도 돼요. 문서는 모든 페이지에 들어가요.</p><p><b>워터마크를 맞춰요</b><br>문구를 쓰고 배치를 고르세요. 미리보기에서 끌면 자리가 옮겨져요. PDF와 워드는 꾸미기 탭에서 배경색도 바꿀 수 있어요.</p><p><b>저장해요</b><br>하나씩 따로, ZIP 하나로, 지금 보는 것만 중에 고르세요. 원본 파일은 바뀌지 않아요.</p><p><b>워드는 지우기 쉬워요</b><br>도용을 막으려면 PDF로 저장해서 넣는 게 안전해요.</p><p><b>파일은 올라가지 않아요</b><br>모든 작업이 이 브라우저 안에서만 이뤄져요.</p><small>만든 사람 @ry0_ng</small></section>
 </div><div class="end"><p id="msg" role="status"></p><div class="sv"><button type="button" class="hot" id="save">파일을 먼저 넣어 주세요</button><button type="button" class="hot" id="zip">ZIP으로 받기</button></div><button type="button" id="one">지금 보는 것만 저장</button></div>
 </form></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -114,7 +115,7 @@ small{font-size:14px;color:var(--soft);display:block}
 {
 const $=i=>document.getElementById(i),KEY='wm-v2',PKEY='wm-presets',view=$('view');
 const LOOK=['pattern','anc','x','y','op','size','ang','gap'];
-const DEF={text:'@내계정',text2:'',showText:true,logo:'',lscale:60,lpos:'top',pattern:'tile',anc:'mc',x:.5,y:.5,op:30,size:30,ang:-30,gap:60,font:'IBM Plex Sans KR|500',ls:0,col:'#ffffff',outl:true,olw:6,shad:false,raw:true,fmt:'png',q:92,max:'0',fname:'{이름}_워터마크'};
+const DEF={text:'@내계정',text2:'',showText:true,logo:'',lscale:60,lpos:'top',pattern:'tile',anc:'mc',x:.5,y:.5,op:30,size:30,ang:-30,gap:60,font:'IBM Plex Sans KR|500',ls:0,col:'#ffffff',outl:true,olw:6,shad:false,bgon:false,bg:'#fff3d6',raw:true,fmt:'png',q:92,max:'0',fname:'{이름}_워터마크'};
 const PRE=[['러프 확인용',{pattern:'grid',op:35,size:26,ang:-30,gap:50,raw:false,fmt:'jpeg',q:85,max:'1000'}],['SNS용',{pattern:'one',anc:'mc',op:30,size:55,ang:-20,raw:false,fmt:'jpeg',q:92,max:'2000'}],['서명용',{pattern:'one',anc:'br',op:75,size:18,ang:0,raw:true,font:'IBM Plex Sans KR|300'}]];
 const PAT=[['one','한 개'],['tile','반복'],['rev','반대 반복'],['cross','교차 반복'],['grid','격자']];
 const ANC=[['tl','왼쪽 위'],['tc','위 가운데'],['tr','오른쪽 위'],['ml','왼쪽 가운데'],['mc','한가운데'],['mr','오른쪽 가운데'],['bl','왼쪽 아래'],['bc','아래 가운데'],['br','오른쪽 아래']];
@@ -126,9 +127,9 @@ let S={...DEF,...(sv||(old?{text:old.text??DEF.text,op:old.op??30,gap:old.gap??6
 if(!PAT.some(p=>p[0]===S.pattern))S.pattern='tile';
 let mine=read(PKEY,[]),items=[],cur=null,busy=false,cmp=false,dl=null,nid=0,past=[],next=[],lastK='',lastT=0;
 const logos=new Map(),logo=()=>S.logo?logos.get(S.logo):null;
-const NUM=['olw','op','size','ang','gap','lscale','ls','q'],CK=['raw','showText','outl','shad'],VAL=['text','text2','lpos','font','col','fmt','max','fname'];
+const NUM=['olw','op','size','ang','gap','lscale','ls','q'],CK=['raw','bgon','showText','outl','shad'],VAL=['bg','text','text2','lpos','font','col','fmt','max','fname'];
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
-const say=t=>$('msg').textContent=t,eff=it=>it?.o?{...S,...it.o}:S,lum=h=>{const n=parseInt(h.slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11},look=it=>{const e=eff(it);return it.light&&lum(e.col)>170?{...e,col:'#444444'}:e};
+const say=t=>$('msg').textContent=t,eff=it=>it?.o?{...S,...it.o}:S,lum=h=>{const n=parseInt(h.slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11},look=it=>{const e=eff(it);return it.light&&!(e.bgon&&lum(e.bg)<=140)&&lum(e.col)>170?{...e,col:'#444444'}:e};
 if(!mk(1,1).toDataURL('image/webp').startsWith('data:image/webp')){document.querySelector('[value=webp]').remove();if(S.fmt==='webp')S.fmt='png'}
 
 /* 되돌리기 */
@@ -198,6 +199,7 @@ const draw=()=>{if(!raf)raf=requestAnimationFrame(paint)};
 function paint(){
   raf=0;const e=eff(cur);$('drop').hidden=!!cur;$('pv').hidden=$('nx').hidden=$('pn').hidden=true;view.hidden=$('cmp').hidden=$('cap').hidden=!cur;if(!cur)return;const src=cur.prev;
   view.width=src.width;view.height=src.height;view.getContext('2d').drawImage(src,0,0);size();
+  if(!cmp&&e.bgon&&cur.type!=='img'){const x=view.getContext('2d');x.globalCompositeOperation='multiply';x.fillStyle=e.bg;x.fillRect(0,0,view.width,view.height);x.globalCompositeOperation='source-over'}
   if(!cmp)at=mark(view,look(cur))||at;
   view.style.touchAction=e.pattern==='one'?'none':'pan-y';
   $('cap').textContent=cur.file.name+(cur.type==='img'?` · ${cur.w}×${cur.h}`:cur.type==='docx'?' · 워드는 워터마크 자리만 보여요':'');
@@ -230,7 +232,7 @@ function sync(){
   for(const b of $('pattern').children)b.setAttribute('aria-pressed',b.dataset.v===e.pattern);
   for(const b of $('anc').children)b.setAttribute('aria-pressed',b.dataset.v===e.anc);
   $('ancbox').hidden=e.pattern!=='one';$('sl').classList.toggle('col',e.pattern==='one');$('gapbox').hidden=e.pattern==='one';$('tbox').hidden=!e.showText;
-  $('olbox').hidden=!e.outl;$('nologo').hidden=!S.logo;$('lbox').hidden=!S.logo||!e.showText;$('logot').textContent=S.logo?'로고 바꾸기':'로고 넣기';
+  $('olbox').hidden=!e.outl;$('bg').disabled=!e.bgon;$('bg').style.opacity=e.bgon?1:.35;$('nologo').hidden=!S.logo;$('lbox').hidden=!S.logo||!e.showText;$('logot').textContent=S.logo?'로고 바꾸기':'로고 넣기';
   $('outbox').hidden=S.raw;$('rawn').hidden=!S.raw;$('qbox').hidden=S.raw||S.fmt==='png';$('solobox').hidden=items.length<2;$('solo').checked=!!cur?.o;
   $('fex').textContent='{이름}은 원래 파일 이름, {번호}는 순서예요. 예: '+nameOf(cur||{file:{name:'그림.png'}},0);
   buttons();draw();
@@ -254,7 +256,7 @@ const lib=u=>libs[u]??=new Promise((r,j)=>{const s=document.createElement('scrip
 const kind=f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf'?'pdf':/\.docx$/i.test(f.name)?'docx':/\.(docm?|hwpx?|hwp|rtf|odt)$/i.test(f.name)?'old':'img';
 const png=c=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('big')),'image/png'));
 /* 페이지 한 장 크기의 투명한 워터마크 그림 */
-async function sheet(it,w,h){const k=2200/Math.max(w,h),c=mk(w*k,h*k);mark(c,look(it));const u=new Uint8Array(await(await png(c)).arrayBuffer());c.width=c.height=1;return u}
+async function sheet(it,w,h){const k=2200/Math.max(w,h),c=mk(w*k,h*k);if(it.type==='docx'&&S.bgon){const x=c.getContext('2d');x.fillStyle=S.bg;x.fillRect(0,0,c.width,c.height)}mark(c,look(it));const u=new Uint8Array(await(await png(c)).arrayBuffer());c.width=c.height=1;return u}
 function isLight(c){const m=fit(c,40),d=m.getContext('2d').getImageData(0,0,m.width,m.height).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;return s/(d.length/4)>140}
 async function pdfPage(it,n){
   const p=await it.pdf.getPage(n),v=p.getViewport({scale:1}),V=p.getViewport({scale:1400/Math.max(v.width,v.height)}),c=mk(V.width,V.height);
@@ -270,10 +272,11 @@ async function openPdf(file){
   it.pages=it.pdf.numPages;it.prev=await pdfPage(it,1);it.light=isLight(it.prev);return it;
 }
 async function makePdf(it){
-  const {PDFDocument,degrees}=PDFLib,d=await PDFDocument.load(await it.file.arrayBuffer(),{updateMetadata:false}),memo=new Map();
+  const {PDFDocument,degrees,rgb,BlendMode}=PDFLib,B=parseInt(S.bg.slice(1),16),d=await PDFDocument.load(await it.file.arrayBuffer(),{updateMetadata:false}),memo=new Map();
   for(const p of d.getPages()){
     const {x,y,width:w,height:h}=p.getCropBox(),R=((p.getRotation().angle%360)+360)%360,turn=R%180!==0,W=turn?h:w,H=turn?w:h,key=Math.round(W)+'x'+Math.round(H);
     if(!memo.has(key))memo.set(key,await d.embedPng(await sheet(it,W,H)));
+    if(S.bgon)p.drawRectangle({x,y,width:w,height:h,color:rgb((B>>16)/255,(B>>8&255)/255,(B&255)/255),blendMode:BlendMode.Multiply});
     const [ox,oy]=R===90?[x+w,y]:R===180?[x+w,y+h]:R===270?[x,y+h]:[x,y];
     p.drawImage(memo.get(key),{x:ox,y:oy,width:W,height:H,rotate:degrees(R)});
   }
@@ -382,7 +385,7 @@ async function run(todo,zip){
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('input',e=>{
   const i=e.target.id;if(i==='solo'||!(NUM.includes(i)||VAL.includes(i)||CK.includes(i)))return;
-  keep(i);put({[i]:NUM.includes(i)?+e.target.value:CK.includes(i)?e.target.checked:e.target.value});if(i==='font'||i==='text'||i==='text2')fonts();
+  keep(i);put({[i]:NUM.includes(i)?+e.target.value:CK.includes(i)?e.target.checked:e.target.value});if(i==='font'||i==='text'||i==='text2')fonts();if(i==='bg'||i==='bgon')say(!S.bgon?'':lum(S.bg)<110?'배경이 어두우면 검은 글씨가 안 보일 수 있어요. 밝은 색을 추천해요.':'PDF와 워드에만 들어가요.');
 });
 $('solo').onchange=e=>{if(!cur)return;keep();cur.o=e.target.checked?Object.fromEntries(LOOK.map(k=>[k,S[k]])):null;list();sync()};
 const fonts=()=>{const [f,w]=S.font.split('|');return Promise.race([document.fonts.load(`${w||400} 40px "${f}"`,(S.text+S.text2)||'가'),new Promise(r=>setTimeout(r,4000))]).then(draw,()=>{})};
