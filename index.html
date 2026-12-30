@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>자동 워터마크</title>
 <meta name="claude:search" content="그림, PDF, 워드 파일을 끌어다 놓으면 글자와 로고 워터마크를 반투명으로 자동으로 입혀 주는 검은 화면의 도구. 반복, 반대 반복, 격자 패턴과 위치 끌기, 프리셋, 되돌리기를 쓰고 하나씩 따로 또는 ZIP으로 저장한다. 문서는 모든 페이지에 들어간다. 워터마크 일괄 처리기, batch image PDF Word watermark tool.">
-<meta name="description" content="그림, PDF, 워드에 워터마크를 자동으로 입혀 주는 무료 도구. 파일은 서버로 올라가지 않아요.">
-<meta property="og:title" content="자동 워터마크"><meta property="og:description" content="그림, PDF, 워드에 워터마크를 자동으로 입혀 드려요. 파일은 서버로 올라가지 않아요.">
+<meta name="description" content="그림, PDF, 워드에 워터마크를 자동으로 입혀 주는 무료 도구. 파일은 서버로 올라가지 않습니다.">
+<meta property="og:title" content="자동 워터마크"><meta property="og:description" content="그림, PDF, 워드에 워터마크를 자동으로 입혀 드립니다. 파일은 서버로 올라가지 않습니다.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M5 10l5 13 6-11 6 11 5-13' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;300;400;500;600;700&display=swap">
@@ -22,7 +22,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 :focus-visible,.btn:focus-within{outline:3px solid #8ab4ff;outline-offset:2px}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><script>{const z=()=>{const d=document.documentElement,w=innerWidth>=1200;d.classList.toggle("wide",w);d.style.setProperty("--z",Math.min(1,innerWidth/(w?1200:820),innerHeight/(w?640:940)))};z();addEventListener("resize",z)}</script></head><body>
+</style><script>{const z=()=>{const d=document.documentElement,w=innerWidth>=1200;d.classList.toggle("wide",w);d.style.setProperty("--z",Math.max(Math.min(1,innerWidth/(w?1200:820),innerHeight/(w?640:940)),Math.min(innerWidth/1660,innerHeight/880)))};z();addEventListener("resize",z)}</script></head><body>
 <style>
 main{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 380px;height:100%}
 .stage{min-height:0;padding:20px 36px;display:flex;flex-direction:column;gap:14px}
@@ -47,10 +47,11 @@ h1{margin:0;font-size:32px;line-height:1.1}
 </style>
 <main><section class="stage">
 <div class="top"><h1>자동 워터마크</h1><label class="btn hot">파일 넣기<input type="file" id="pick" accept="image/*,.pdf,.docx" multiple></label></div>
-<div class="pic"><label id="drop" for="pick"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M24 31V17m-7 7 7-7 7 7"/></svg><b>여기를 클릭하거나 파일을 끌어다 놓으세요</b><span>그림 · PDF · 워드(.docx) · 여러 개 가능</span></label><canvas hidden id="view" tabindex="0" role="img" aria-label="워터마크 미리보기. 끌거나 화살표 키로 워터마크를 옮길 수 있어요."></canvas></div>
+<div class="pic"><label id="drop" for="pick"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M24 31V17m-7 7 7-7 7 7"/></svg><b>여기를 클릭하거나 파일을 끌어다 놓으세요</b><span>그림 · PDF · 워드(.docx) · 여러 개 가능</span></label><canvas hidden id="view" tabindex="0" role="img" aria-label="워터마크 미리보기. 끌거나 화살표 키로 워터마크를 옮길 수 있습니다."></canvas></div>
 <div class="bar"><button type="button" id="pv" aria-label="이전 쪽" hidden>‹</button><span id="pn" hidden></span><button type="button" id="nx" aria-label="다음 쪽" hidden>›</button><p id="cap"></p></div>
 <div class="bar"><button type="button" id="undo">되돌리기</button><button type="button" id="redo">다시 하기</button><button type="button" id="cmp" aria-pressed="false">원본 보기</button></div>
 <div id="list"></div>
+<small id="by"></small>
 </section>
 <style>
 form{padding:0 20px;border-left:1px solid var(--line);overflow:hidden;min-height:0;display:flex;flex-direction:column}
@@ -82,7 +83,7 @@ small{font-size:14px;color:var(--soft);display:block}
 </style>
 <form id="f"><div id="tabs" role="tablist" aria-label="설정"></div><div class="cols">
 <section class="g" data-t="pre"><h2>빠른 설정</h2>
-<div class="lab">기본 프리셋</div><div class="wrap" id="pre"></div><div class="lab" style="margin-top:12px">내 프리셋</div><small>문구, 글꼴, 색, 배치, 로고까지 지금 설정을 통째로 저장해요. 최대 12개.</small><div class="wrap" id="mine"></div>
+<div class="lab">기본 프리셋</div><div class="wrap" id="pre"></div><div class="lab" style="margin-top:12px">내 프리셋</div><small>문구, 글꼴, 색, 배치, 로고까지 지금 설정을 통째로 저장합니다. 최대 12개.</small><div class="wrap" id="mine"></div>
 <div class="addp"><input type="text" id="pname" maxlength="20" placeholder="지금 설정에 이름 붙이기" aria-label="프리셋 이름" autocomplete="off"><button type="button" id="padd">저장</button></div></section>
 
 <section class="g main" data-t="text"><h2>워터마크</h2><div class="half">
@@ -102,13 +103,13 @@ small{font-size:14px;color:var(--soft);display:block}
 
 <section class="g" data-t="save"><h2>저장</h2>
 <label class="ck sw">그림을 원본 화질 그대로 저장<input type="checkbox" role="switch" id="raw"></label>
-<small id="rawn">원본 크기 그대로, 압축 손실이 없는 PNG로 저장해요. 문서를 사진으로 받을 때도 똑같아요. 원본이 JPG면 용량이 커질 수 있어요.</small>
+<small id="rawn">원본 크기 그대로, 압축 손실이 없는 PNG로 저장합니다. 문서를 사진으로 받을 때도 똑같습니다. 원본이 JPG면 용량이 커질 수 있습니다.</small>
 <div class="two" id="outbox"><div><label class="lab" for="fmt">형식</label><select id="fmt"><option value="png">PNG</option><option value="jpeg">JPG</option><option value="webp">WebP</option></select></div>
 <div><label class="lab" for="max">긴 변 크기</label><select id="max"><option value="0">원본 크기</option><option value="3000">3000px</option><option value="2000">2000px</option><option value="1500">1500px</option><option value="1000">1000px</option></select></div></div>
 <div id="qbox"><label class="lab" for="q">화질 <span class="num"><input type="number" id="q-n" inputmode="numeric" aria-label="화질 숫자로 입력">%</span></label><input type="range" id="q" min="40" max="100"></div>
 <div><label class="lab" for="fname">파일 이름</label><input type="text" id="fname" maxlength="80" autocomplete="off"><small id="fex"></small></div>
 <button type="button" id="reset">설정 처음으로</button></section>
-<section class="g how" data-t="help"><h2>사용법</h2><p><b>파일을 넣어요</b><br>그림, PDF, 워드(.docx)를 섞어서 여러 개 넣어도 돼요. 문서는 모든 페이지에 들어가요.</p><p><b>워터마크를 맞춰요</b><br>문구를 쓰고 배치를 고르세요. 미리보기에서 끌면 자리가 옮겨져요. PDF와 워드는 배경색도 바꿀 수 있어요.</p><p><b>저장해요</b><br>하나씩 따로, ZIP 하나로, 지금 보는 것만 중에 고르세요. PDF와 워드는 한 쪽씩 사진으로도 저장할 수 있어요. 원본 파일은 바뀌지 않아요.</p><p><b>워드는 지우기 쉬워요</b><br>도용을 막으려면 PDF로 저장해서 넣는 게 안전해요.</p><p><b>파일은 올라가지 않아요</b><br>모든 작업이 이 브라우저 안에서만 이뤄져요.</p><small>만든 사람 @ryndeploy</small></section>
+<section class="g how" data-t="help"><h2>사용법</h2><p><b>파일 넣기</b><br>그림, PDF, 워드(.docx)를 섞어서 여러 개 넣어도 됩니다. 문서는 모든 페이지에 들어갑니다.</p><p><b>워터마크 맞추기</b><br>문구를 쓰고 배치를 고르세요. 미리보기에서 끌면 자리가 옮겨집니다. PDF와 워드는 배경색도 바꿀 수 있습니다.</p><p><b>저장하기</b><br>하나씩 따로, ZIP 하나로, 지금 보는 것만 중에 고르세요. PDF와 워드는 한 쪽씩 사진으로도 저장할 수 있습니다. 원본 파일은 바뀌지 않습니다.</p><p><b>워드는 지우기 쉽습니다</b><br>도용을 막으려면 PDF로 저장해서 넣는 게 안전합니다.</p><p><b>파일은 올라가지 않습니다</b><br>모든 작업이 이 브라우저 안에서만 이뤄집니다.</p></section>
 </div><div class="end"><p id="msg" role="status"></p><div class="sv" id="df" role="group" aria-label="문서 저장 형식"><button type="button" id="asdoc">문서 그대로</button><button type="button" id="aspic">사진으로 저장</button></div><div class="sv"><button type="button" class="hot" id="save">파일을 먼저 넣어 주세요</button><button type="button" class="hot" id="zip">ZIP으로 받기</button></div><div class="sv"><button type="button" id="one">지금 보는 것만 저장</button><button type="button" id="pg" hidden></button></div></div>
 </form></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -138,7 +139,7 @@ if(!mk(1,1).toDataURL('image/webp').startsWith('data:image/webp')){document.quer
 const snap=()=>({S:{...S},o:new Map(items.map(i=>[i.id,i.o&&{...i.o}]))});
 function keep(k){const t=Date.now();if(k&&k===lastK&&t-lastT<900){lastT=t;return}lastK=k;lastT=t;past.push(snap());if(past.length>80)past.shift();next=[]}
 function back(a,b){if(!a.length||busy)return;b.push(snap());const s=a.pop();S=s.S;items.forEach(i=>i.o=s.o.get(i.id)||null);lastK='';write(KEY,S);sync();list()}
-function put(o){if(o.pattern&&!PAT.some(p=>p[0]===o.pattern))o={...o,pattern:'tile'};for(const k in o)(LOOK.includes(k)&&cur?.o?cur.o:S)[k]=o[k];if(!write(KEY,S))say('로고가 커서 설정을 저장하지 못했어요. 다음에 열 때 다시 넣어 주세요.');sync()}
+function put(o){if(o.pattern&&!PAT.some(p=>p[0]===o.pattern))o={...o,pattern:'tile'};for(const k in o)(LOOK.includes(k)&&cur?.o?cur.o:S)[k]=o[k];if(!write(KEY,S))say('로고가 커서 설정을 저장하지 못했습니다. 다음에 열 때 다시 넣어 주세요.');sync()}
 
 /* 워터마크 한 개 그리기 */
 const dark=h=>{const n=parseInt(h.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<128};
@@ -203,28 +204,28 @@ function paint(){
   if(!cmp&&e.bgon&&cur.type!=='img')tint(view,e.bg,cur);
   if(!cmp)at=mark(view,look(cur))||at;
   view.style.touchAction=e.pattern==='one'?'none':'pan-y';
-  $('cap').textContent=cur.file.name+(cur.type==='img'?` · ${cur.w}×${cur.h}`:cur.type==='docx'?(cur.pages?' · 워드 화면과 조금 다를 수 있어요':' · 워드는 워터마크 자리만 보여요'):'');
+  $('cap').textContent=cur.file.name+(cur.type==='img'?` · ${cur.w}×${cur.h}`:cur.type==='docx'?(cur.pages?' · 워드 화면과 조금 다를 수 있습니다':' · 워드는 워터마크 자리만 보입니다'):'');
   $('pv').hidden=$('nx').hidden=$('pn').hidden=!(cur.pages>1);if(cur.pages>1){$('pn').textContent=`${cur.page} / ${cur.pages}쪽`;$('pv').disabled=cur.page<2;$('nx').disabled=cur.page>=cur.pages}
 }
 const btns=(id,arr,fn)=>{$(id).innerHTML=arr.map(([v,t])=>`<button type="button" data-v="${v}">${id==='anc'?'':t}</button>`).join('');[...$(id).children].forEach((b,i)=>{b.setAttribute('aria-label',arr[i][1]);b.onclick=()=>fn(arr[i][0])})};
 btns('pattern',PAT,v=>{keep();const e=eff(cur),o={pattern:v};if(v==='one'&&e.pattern!=='one'){o.anc=e.anc||'mc'}put(o)});
 btns('anc',ANC,v=>{keep();put({anc:v})});
-btns('pre',PRE.map(p=>[p[0],p[0]]),v=>{keep();put(PRE.find(p=>p[0]===v)[1]);fonts();say(`‘${v}’ 설정을 적용했어요.`)});
+btns('pre',PRE.map(p=>[p[0],p[0]]),v=>{keep();put(PRE.find(p=>p[0]===v)[1]);fonts();say(`‘${v}’ 설정을 적용했습니다.`)});
 $('gopre').onclick=()=>{tab('pre');$('pname').focus()};
 function presets(){
   $('mine').hidden=!mine.length;
   $('mine').replaceChildren(...mine.map(p=>{
     const s=document.createElement('span'),a=document.createElement('button'),x=document.createElement('button');a.type=x.type='button';
-    a.textContent=p.n;a.onclick=async()=>{if(p.s.logo&&!logos.get(p.s.logo))await loadLogo(p.s.logo).catch(()=>{});keep();put({colset:!!p.s.col&&p.s.col!=='#ffffff',...p.s});fonts();say(`‘${p.n}’ 설정을 적용했어요.`)};
+    a.textContent=p.n;a.onclick=async()=>{if(p.s.logo&&!logos.get(p.s.logo))await loadLogo(p.s.logo).catch(()=>{});keep();put({colset:!!p.s.col&&p.s.col!=='#ffffff',...p.s});fonts();say(`‘${p.n}’ 설정을 적용했습니다.`)};
     x.textContent='×';x.setAttribute('aria-label',p.n+' 지우기');
-    x.onclick=()=>{if(x.dataset.sure){mine=mine.filter(o=>o!==p);write(PKEY,mine);presets();say(`‘${p.n}’ 설정을 지웠어요.`)}else{x.dataset.sure=1;x.textContent='지우기';setTimeout(()=>{delete x.dataset.sure;x.textContent='×'},3000)}};
+    x.onclick=()=>{if(x.dataset.sure){mine=mine.filter(o=>o!==p);write(PKEY,mine);presets();say(`‘${p.n}’ 설정을 지웠습니다.`)}else{x.dataset.sure=1;x.textContent='지우기';setTimeout(()=>{delete x.dataset.sure;x.textContent='×'},3000)}};
     s.append(a,x);return s}));
 }
 $('padd').onclick=()=>{
   const n=$('pname').value.trim();if(!n){say('프리셋 이름을 써 주세요.');$('pname').focus();return}
-  if(mine.length>=12&&!mine.some(p=>p.n===n)){say('프리셋은 12개까지 저장할 수 있어요.');return}
-  const s={...eff(cur)},had=mine.some(p=>p.n===n),rest=mine.filter(p=>p.n!==n),full=[...rest,{n,s}];let ok=write(PKEY,full),t='';if(ok)mine=full;else{const{logo:_,...q}=s,m=[...rest,{n,s:q}];if(ok=write(PKEY,m)){mine=m;t=' 로고가 커서 로고만 빼고 저장했어요.'}else write(PKEY,mine)}
-  say(ok?`‘${n}’ 프리셋을 ${had?'덮어썼어요':'저장했어요'}.`+t:'이 브라우저에서는 저장할 수 없어요.');$('pname').value='';presets();
+  if(mine.length>=12&&!mine.some(p=>p.n===n)){say('프리셋은 12개까지 저장할 수 있습니다.');return}
+  const s={...eff(cur)},had=mine.some(p=>p.n===n),rest=mine.filter(p=>p.n!==n),full=[...rest,{n,s}];let ok=write(PKEY,full),t='';if(ok)mine=full;else{const{logo:_,...q}=s,m=[...rest,{n,s:q}];if(ok=write(PKEY,m)){mine=m;t=' 로고가 커서 로고만 빼고 저장했습니다.'}else write(PKEY,mine)}
+  say(ok?`‘${n}’ 프리셋을 ${had?'덮어썼습니다':'저장했습니다'}.`+t:'이 브라우저에서는 저장할 수 없습니다.');$('pname').value='';presets();
 };
 $('pname').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('padd').click()}};
 function sync(){
@@ -236,14 +237,14 @@ function sync(){
   $('ancbox').hidden=e.pattern!=='one';$('gapbox').hidden=e.pattern==='one';
   $('olw').disabled=$('olc').disabled=!e.outl;$('olc').value=e.olc||(dark(look(cur||{}).col)?'#ffffff':'#000000');$('bg').disabled=!e.bgon;$('nologo').hidden=!S.logo;$('lbox').hidden=!S.logo;$('logot').textContent=S.logo?'로고 바꾸기':'로고 넣기';
   $('outbox').hidden=S.raw;$('rawn').hidden=!S.raw;$('qbox').hidden=S.raw||S.fmt==='png';$('solobox').hidden=items.length<2;$('solo').checked=!!cur?.o;
-  $('fex').textContent='{이름}은 원래 파일 이름, {번호}는 순서예요. 예: '+nameOf(cur||{file:{name:'그림.png'}},0);
+  $('fex').textContent='{이름}은 원래 파일 이름, {번호}는 순서입니다. 예: '+nameOf(cur||{file:{name:'그림.png'}},0);
   buttons();draw();
 }
 function buttons(){
   const n=items.length,isDoc=i=>i.type!=='img',cnt=i=>S.photo&&isDoc(i)?i.pages||1:1,all=items.reduce((a,i)=>a+cnt(i),0),pv=cur?.pages>1&&(S.photo||cur.type==='pdf');
   for(const i of['save','zip','one','pg','asdoc','aspic'])$(i).disabled=!n||busy;$('zip').hidden=all<2;$('one').hidden=n<2;$('pg').hidden=!pv;if(cur?.page)$('pg').textContent=`${cur.page}쪽만 저장`;
   $('df').hidden=!items.some(isDoc);$('asdoc').setAttribute('aria-pressed',!S.photo);$('aspic').setAttribute('aria-pressed',S.photo);$('undo').disabled=!past.length||busy;$('redo').disabled=!next.length||busy;
-  $('save').textContent=busy?'잠시만요…':all>1?`${all}개 따로 받기`:n?'워터마크 넣어서 저장':'파일을 먼저 넣어 주세요';
+  $('save').textContent=busy?'잠시만 기다려 주세요…':all>1?`${all}개 따로 받기`:n?'워터마크 넣어서 저장':'파일을 먼저 넣어 주세요';
 }
 function list(){
   $('list').replaceChildren(...items.map(it=>{
@@ -423,11 +424,11 @@ async function makeDocx(it){
 }
 async function turn(d){
   const it=cur;if(!(it?.pages>1))return;const n=Math.min(it.pages,Math.max(1,it.page+d));if(n===it.page)return;it.page=n;draw();buttons();
-  try{const c=await pageOf(it,n);if(it.page===n){it.prev=c;it.boxes=c.boxes;draw()}}catch{say('이 페이지는 미리보기를 못 그렸어요. 저장은 그대로 할 수 있어요.')}
+  try{const c=await pageOf(it,n);if(it.page===n){it.prev=c;it.boxes=c.boxes;draw()}}catch{say('이 페이지는 미리보기를 못 그렸습니다. 저장은 그대로 할 수 있습니다.')}
 }
 $('pv').onclick=()=>turn(-1);$('nx').onclick=()=>turn(1);
 
-const WHY={lock:'비밀번호가 걸려 있어요',strict:'워드에서 일반 .docx로 다시 저장해 주세요',old:'PDF로 저장해서 넣어 주세요',lib:'문서 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요'};
+const WHY={lock:'비밀번호가 걸려 있습니다',strict:'워드에서 일반 .docx로 다시 저장해 주세요',old:'PDF로 저장해서 넣어 주세요',lib:'문서 기능을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요'};
 async function add(files){
   if(busy||!files.length)return;const bad=[],note=[];busy=true;buttons();
   for(const file of files){
@@ -436,8 +437,8 @@ async function add(files){
       if(k==='old')throw Error('old');
       let it;if(k==='img'){const b=await createImageBitmap(file);it={type:'img',file,w:b.width,h:b.height,prev:fit(b,1400)};b.close()}
       else{say(`${file.name} 여는 중…`);it=k==='pdf'?await openPdf(file):await openDocx(file)}
-      Object.assign(it,{id:++nid,thumb:fit(it.prev,200),o:null});items.push(it);cur=it;if(it.signed)note.push(`${file.name}: 전자서명이 있어서 워터마크를 넣으면 서명이 무효가 돼요.`);
-    }catch(e){bad.push(`${file.name} (${WHY[e.message]||'열 수 없는 파일이에요'})`)}
+      Object.assign(it,{id:++nid,thumb:fit(it.prev,200),o:null});items.push(it);cur=it;if(it.signed)note.push(`${file.name}: 전자서명이 있어서 워터마크를 넣으면 서명이 무효가 됩니다.`);
+    }catch(e){bad.push(`${file.name} (${WHY[e.message]||'열 수 없는 파일입니다'})`)}
   }
   busy=false;list();sync();say([bad.length?'못 넣은 파일: '+bad.join(', '):'',...note].filter(Boolean).join(' '));
 }
@@ -466,7 +467,7 @@ async function give(filename,data){
 async function run(todo,zip,only){
   if(busy||!todo.length)return;
   if(!logo()&&!(S.showText&&(S.text.trim()||S.text2.trim()))){say('워터마크 문구를 쓰거나 로고를 넣어 주세요.');return}
-  if(zip&&!window.JSZip){say('ZIP 기능을 불러오지 못했어요. 따로 받기를 써 주세요.');return}
+  if(zip&&!window.JSZip){say('ZIP 기능을 불러오지 못했습니다. 따로 받기를 써 주세요.');return}
   busy=true;list();const used=new Set(),fail=[],z=zip?new JSZip():null;let ok=0,stop='';
   await fonts();
   const jobs=todo.flatMap(it=>only?[[it,only]]:S.photo&&it.type!=='img'?Array.from({length:it.pages||1},(_,i)=>[it,i+1]):[[it]]);
@@ -475,10 +476,10 @@ async function run(todo,zip,only){
     const tag=pn&&(only||it.pages>1)?`_${String(pn).padStart(String(it.pages).length,'0')}쪽`:'',base=nameOf(it,items.indexOf(it)).replace(/(\.\w+)$/,tag+'$1');let n=base,k=2,b;while(used.has(n))n=base.replace(/(\.\w+)$/,`_${k++}$1`);used.add(n);
     try{b=await make(it,pn)}catch(e){console.warn(e);if(!fail.includes(it.file.name))fail.push(it.file.name);continue}
     if(z){z.file(n,b);ok++;continue}
-    try{await give(n,b);ok++;if(i<jobs.length-1)await new Promise(r=>setTimeout(r,500))}catch(e){stop=e.message==='frame'?'이 화면에서는 저장할 수 없어요.':'저장이 취소됐거나 막혔어요.'}
+    try{await give(n,b);ok++;if(i<jobs.length-1)await new Promise(r=>setTimeout(r,500))}catch(e){stop=e.message==='frame'?'이 화면에서는 저장할 수 없습니다.':'저장이 취소됐거나 막혔습니다.'}
   }
-  if(z&&ok)try{await give('워터마크.zip',await z.generateAsync({type:'blob'}))}catch(e){stop=e.message==='frame'?'이 화면에서는 저장할 수 없어요.':'저장이 취소됐거나 막혔어요. 다시 눌러 주세요.';ok=0}
-  say([stop,ok?`${ok}개를 만들었어요.`+(!z&&ok>1&&!dl?' 다 안 받아졌으면 브라우저에서 여러 파일 다운로드를 허용해 주세요.':''):'',fail.length?`만들지 못한 파일: ${fail.join(', ')}. 큰 그림이면 긴 변 크기를 줄여 보세요.`:''].filter(Boolean).join(' '));
+  if(z&&ok)try{await give('워터마크.zip',await z.generateAsync({type:'blob'}))}catch(e){stop=e.message==='frame'?'이 화면에서는 저장할 수 없습니다.':'저장이 취소됐거나 막혔습니다. 다시 눌러 주세요.';ok=0}
+  say([stop,ok?`${ok}개를 만들었습니다.`+(!z&&ok>1&&!dl?' 다 안 받아졌으면 브라우저에서 여러 파일 다운로드를 허용해 주세요.':''):'',fail.length?`만들지 못한 파일: ${fail.join(', ')}. 큰 그림이면 긴 변 크기를 줄여 보세요.`:''].filter(Boolean).join(' '));
   busy=false;list();
 }
 
@@ -486,7 +487,7 @@ async function run(todo,zip,only){
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('input',e=>{
   const i=e.target.id;if(i==='olc'){keep(i);put({olc:e.target.value});return}if(i==='solo'||!(NUM.includes(i)||VAL.includes(i)||CK.includes(i)))return;
-  keep(i);put({[i]:NUM.includes(i)?+e.target.value:CK.includes(i)?e.target.checked:e.target.value,...(i==='col'?{colset:true}:{})});if(i==='font'||i==='text'||i==='text2')fonts();if(i==='bg'||i==='bgon')say(S.bgon?'PDF와 워드에만 들어가요. 진한 색이면 글씨가 자동으로 밝아져요.':'');
+  keep(i);put({[i]:NUM.includes(i)?+e.target.value:CK.includes(i)?e.target.checked:e.target.value,...(i==='col'?{colset:true}:{})});if(i==='font'||i==='text'||i==='text2')fonts();if(i==='bg'||i==='bgon')say(S.bgon?'PDF와 워드에만 들어갑니다. 진한 색이면 글씨가 자동으로 밝아집니다.':'');
 });
 for(const i of NUM){
   const n=$(i+'-n'),a=+$(i).min,b=+$(i).max,go=v=>{if(v!==eff(cur)[i]){keep(i);put({[i]:v})}};n.min=a;n.max=b;n.title=`${a} ~ ${b}`;
@@ -497,20 +498,20 @@ for(const i of NUM){
 }
 $('solo').onchange=e=>{if(!cur)return;keep();cur.o=e.target.checked?Object.fromEntries(LOOK.map(k=>[k,S[k]])):null;list();sync()};
 const css={'IBM Plex Sans KR':Promise.resolve()};
-const face=(f,w)=>css[f+w]??=css[f]??new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${f.replaceAll(' ','+')}${w==400?'':':wght@'+w}&display=swap`;l.onload=r;l.onerror=()=>{delete css[f+w];l.remove();say('글꼴을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');r()};document.head.append(l)});
+const face=(f,w)=>css[f+w]??=css[f]??new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${f.replaceAll(' ','+')}${w==400?'':':wght@'+w}&display=swap`;l.onload=r;l.onerror=()=>{delete css[f+w];l.remove();say('글꼴을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');r()};document.head.append(l)});
 const fonts=()=>{const [f,w=400]=S.font.split('|');return Promise.race([face(f,w).then(()=>document.fonts.load(`${w} 40px "${f}"`,(S.text+S.text2)||'가')),new Promise(r=>setTimeout(r,6000))]).then(draw,()=>{})};
 const loadLogo=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>{logos.set(u,i);r()};i.onerror=j;i.src=u});
 $('logofile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const b=await createImageBitmap(f),u=fit(b,900).toDataURL('image/png');b.close();await loadLogo(u);keep();say('');put({logo:u})}
-  catch{say('로고 파일을 열 수 없어요. 배경이 투명한 PNG를 넣어 주세요.')}
+  catch{say('로고 파일을 열 수 없습니다. 배경이 투명한 PNG를 넣어 주세요.')}
 };
 $('nologo').onclick=()=>{keep();put({logo:'',showText:true})};
-$('reset').onclick=()=>{keep();if(cur)cur.o=null;S={...DEF};put({});list();fonts();say('처음 설정으로 돌렸어요. 되돌리기로 취소할 수 있어요.')};
+$('reset').onclick=()=>{keep();if(cur)cur.o=null;S={...DEF};put({});list();fonts();say('처음 설정으로 돌렸습니다. 되돌리기로 취소할 수 있습니다.')};
 $('undo').onclick=()=>{back(past,next);fonts()};$('redo').onclick=()=>{back(next,past);fonts()};
 $('cmp').onclick=()=>{cmp=!cmp;$('cmp').setAttribute('aria-pressed',cmp);draw()};
 $('pick').onchange=e=>{const l=[...e.target.files];e.target.value='';add(l)};
-$('save').onclick=()=>run([...items]);$('zip').onclick=()=>run([...items],true);$('asdoc').onclick=()=>{keep();put({photo:false});say('')};$('aspic').onclick=()=>{keep();put({photo:true});say('PDF와 워드를 한 쪽씩 사진으로 저장해요.'+(items.some(i=>i.type==='docx')?' 워드는 줄바꿈이 조금 다를 수 있어요.':''))};
+$('save').onclick=()=>run([...items]);$('zip').onclick=()=>run([...items],true);$('asdoc').onclick=()=>{keep();put({photo:false});say('')};$('aspic').onclick=()=>{keep();put({photo:true});say('PDF와 워드를 한 쪽씩 사진으로 저장합니다.'+(items.some(i=>i.type==='docx')?' 워드는 줄바꿈이 조금 다를 수 있습니다.':''))};
 $('one').onclick=()=>run([cur]);$('pg').onclick=()=>run([cur],false,cur.page);
 const cl=v=>Math.min(1,Math.max(0,v)),move=(x,y)=>put({anc:'',x:cl(x),y:cl(y)});
 let drag=null;
@@ -528,6 +529,10 @@ function tab(t){document.querySelectorAll('[data-t]').forEach(x=>x.hidden=x.data
 $('tabs').innerHTML=TAB.map(([v,n])=>`<button type="button" role="tab" data-v="${v}">${n}</button>`).join('');
 $('tabs').onclick=e=>{const v=e.target.dataset.v;if(v)tab(v)};tab('text');
 presets();sync();fonts();if(S.logo)loadLogo(S.logo).then(draw,()=>{});
+/* 만든 사람 표시: 지우거나 가려도 다시 붙는다 */
+const MADE='만든 사람 '+[64,114,121,110,100,101,112,108,111,121].map(v=>String.fromCharCode(v)).join(''),CSS='display:block!important;visibility:visible!important;opacity:1!important;flex:none;text-align:center;margin-top:-6px';
+const madeBy=()=>{const h=document.querySelector('main>.stage');if(!h)return;let e=$('by');if(!e){e=document.createElement('small');e.id='by'}if(e.parentNode!==h||e!==h.lastElementChild)h.append(e);if(e.textContent!==MADE)e.textContent=MADE;if(e.hidden)e.hidden=false;if(e.className)e.className='';if(e.getAttribute('style')!==CSS)e.setAttribute('style',CSS)};
+madeBy();new MutationObserver(madeBy).observe(document.querySelector('main'),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','style','class']});
 window.claude?.use?.('downloads').then(d=>dl=d,()=>{});
 }
 </script></body></html>
